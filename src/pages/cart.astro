@@ -47,6 +47,7 @@ const sizePrices = SIZE_SURCHARGES;
   const layoutElement = document.querySelector("#cart-layout");
   const checkoutLink = document.querySelector("#checkout-link");
   const errorElement = document.querySelector("#cart-error");
+  const totalElement = document.querySelector("#total");
 
   const repairPanel = document.querySelector("#cart-repair");
 
@@ -158,7 +159,13 @@ const sizePrices = SIZE_SURCHARGES;
     }, 0);
 
     document.querySelector("#subtotal").textContent = money(subtotal);
-    document.querySelector("#total").textContent = money(subtotal);
+    const nextTotal = money(subtotal);
+    if (totalElement.textContent !== nextTotal) {
+      totalElement.textContent = nextTotal;
+      totalElement.classList.remove("total-updated");
+      void totalElement.offsetWidth;
+      totalElement.classList.add("total-updated");
+    }
     checkoutLink.setAttribute("aria-disabled", cart.length === 0 ? "true" : "false");
   }
 
@@ -195,6 +202,10 @@ const sizePrices = SIZE_SURCHARGES;
   .summary h2 { font-size: 1.6875rem; margin-top: 0; }
   .summary-line { display: flex; justify-content: space-between; gap: 15px; margin: 20px 0; font-size: 0.8125rem; }
   .total { border-top: 1px solid #d8d4ca; padding-top: 20px; font-weight: 700; }
+  .total-updated { display: inline-block; animation: cart-total-update .35s ease; }
+  @keyframes cart-total-update {
+    50% { transform: scale(1.04); }
+  }
   .checkout-button { display: block; text-align: center; background: #25241f; color: white; padding: 16px; margin-top: 20px; font-size: 0.75rem; }
   .text-link { display: inline-block; margin-top: 25px; text-decoration: underline; font-size: 0.75rem; }
   .empty { padding: 35px 0; color: var(--muted); }

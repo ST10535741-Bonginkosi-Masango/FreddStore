@@ -146,7 +146,10 @@ const doubleExposure = [
       buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
       collections.forEach((collection) => {
         if (collection instanceof HTMLElement) {
-          collection.hidden = selected !== "all" && collection.dataset.collection !== selected;
+          const visible = selected === "all" || collection.dataset.collection === selected;
+          collection.hidden = !visible;
+          collection.classList.remove("collection-entering");
+          if (visible) requestAnimationFrame(() => collection.classList.add("collection-entering"));
         }
       });
     });
@@ -154,6 +157,11 @@ const doubleExposure = [
 </script>
 
 <style>
+  .collection-entering { animation: collection-enter .4s ease both; }
+  @keyframes collection-enter {
+    from { opacity:0; transform:translateY(12px); }
+    to { opacity:1; transform:translateY(0); }
+  }
   .gallery-intro { padding:100px 9% 75px; border-bottom:1px solid var(--border); }
   .gallery-intro h1 { margin:20px 0 15px; font-size:clamp(3.625rem,9vw,7rem); line-height:.98; letter-spacing:-3px; }
   .gallery-intro h1 em,.double-intro h2 em { color:var(--gallery-accent, #a54c3c); font-weight:400; }

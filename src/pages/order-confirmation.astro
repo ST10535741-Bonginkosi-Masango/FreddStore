@@ -85,6 +85,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   function showError(message) {
     symbol.textContent = "!";
+    symbol.classList.remove("is-success");
     heading.textContent = "We couldn't retrieve your order.";
     intro.textContent = message;
     note.textContent =
@@ -184,6 +185,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       if (order.paymentStatus === "paid") {
         symbol.textContent = "✓";
+        symbol.classList.add("is-success");
         heading.textContent = "Your payment is confirmed.";
         intro.textContent =
           "Thank you. Your pre-order has been successfully paid.";
@@ -198,6 +200,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       if (order.paymentStatus === "pending") {
         symbol.textContent = "…";
+        symbol.classList.remove("is-success");
 
         heading.textContent = cancelled
           ? "Payment was not completed."
@@ -228,6 +231,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       }
 
       symbol.textContent = "!";
+      symbol.classList.remove("is-success");
       heading.textContent = "Payment needs attention.";
       intro.textContent =
         "Please contact the website owner about this order.";
@@ -289,6 +293,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     border: 1px solid #aaa;
     border-radius: 50%;
     font-size: 1.5625rem;
+  }
+
+  .confirmation-symbol.is-success {
+    border-color: #4c7656;
+    color: #4c7656;
+    animation: verified-payment .55s ease-out;
+  }
+
+  @keyframes verified-payment {
+    50% { transform: scale(1.12); }
   }
 
   .confirmation-card h1 {
