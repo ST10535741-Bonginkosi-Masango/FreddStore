@@ -6,6 +6,7 @@ Output: products/freddflow/v1.0/FreddFlow-Google-Sheets.xlsx
 """
 from pathlib import Path
 import csv
+from datetime import datetime
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.worksheet.table import Table, TableStyleInfo
@@ -35,9 +36,13 @@ def add_table(wb, name, rows, widths, table_name):
     ws.row_dimensions[1].height = 30
     for index, width in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(index)].width = width
+    date_columns = {"Tasks": [6], "Projects": [5, 6], "Weekly Plan": [1], "Goals": [4]}.get(name, [])
     for row in ws.iter_rows(min_row=2):
         for cell in row:
             cell.alignment = Alignment(wrap_text=True, vertical="top")
+            if cell.column in date_columns and cell.value:
+                cell.value = datetime.strptime(cell.value, "%Y-%m-%d").date()
+                cell.number_format = "yyyy-mm-dd"
     table = Table(displayName=table_name, ref=f"A1:{get_column_letter(len(rows[0]))}{len(rows)}")
     table.tableStyleInfo = TableStyleInfo(name="TableStyleMedium2", showRowStripes=True)
     ws.add_table(table)
