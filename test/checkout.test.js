@@ -83,9 +83,18 @@ test("a lost creation response and changed-payload retry leave exactly one compl
   assert.equal((await payment(request({reference:ref,acceptedDigest:accepted}))).status,409);
   assert.equal((await order(request({customer,items},key))).status,409);
   assert.equal(db.prepare("select delivery_address from orders where id=?").get(ref).delivery_address,corrected.address);
-  for(const invalid of [{name:"a".repeat(101)},{email:"a".repeat(96)+"@b.test"}]) {
-    assert.equal((await order(request({customer:{...customer,...invalid},items}))).status,400);
+  for (const invalid of [
+    { name: "a".repeat(101) },
+    { email: "a".repeat(96) + "@b.test" },
+    { email: "person@domain" },
+    { email: "person@domain..test" },
+    { email: "person@domain.test." },
+    { email: "person @domain.test" },
+  ]) {
+    assert.equal((await order(request({ customer: { ...customer, ...invalid }, items }))).status, 400);
   }
+  const validEmail = await order(request({ customer: { ...customer, email: "person@mail.example.test" }, items }));
+  assert.equal(validEmail.status, 201);
 });
 test("live mode returns PayFast production checkout destination", async () => {
   setup();

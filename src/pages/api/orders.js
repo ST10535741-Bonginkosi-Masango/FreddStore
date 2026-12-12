@@ -37,7 +37,7 @@ function validateCustomer(customer) {
     return "Please enter your full name.";
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(result.email)) {
+  if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(result.email)) {
     return "Please enter a valid email address.";
   }
 

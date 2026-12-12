@@ -236,7 +236,7 @@ export async function POST({ request }) {
     if (
       !customerEmail ||
       customerEmail.length > 100 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)
+      !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(customerEmail)
     ) {
       return json({ error: "Invalid customer email address." }, 500);
     }
