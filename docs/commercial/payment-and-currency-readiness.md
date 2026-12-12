@@ -1,7 +1,7 @@
 # Payment gateway and currency readiness
 
 **Review date:** 12 December 2026  
-**Status:** Not approved for international launch. Sandbox-only repository configuration; provider account and seller-country evidence were not supplied.
+**Status:** Not approved for international launch. The default configuration uses PayFast sandbox mode; the production configuration selects live mode but still targets STUDIO resources. Provider-account and seller-country evidence were not supplied.
 
 ## What the repository currently demonstrates
 
@@ -9,7 +9,9 @@
 - Order records default to `ZAR`; the payment route rejects any order whose currency is not `ZAR`.
 - The current payment payload does not send an explicit `currency` field.
 - The order-confirmation UI formats totals as ZAR.
-- The checked-in Wrangler config still uses the `studio` Worker, `studio_orders` binding and a STUDIO URL, with `PAYFAST_MODE` set to sandbox.
+- The default `wrangler.jsonc` uses the `studio` Worker, `studio_orders` binding and a STUDIO URL, with `PAYFAST_MODE` set to `sandbox`.
+- `wrangler.production.jsonc` sets `PAYFAST_MODE` to `live`, and the `deploy:production` package script builds and deploys with that production config.
+- Both checked-in Wrangler configs still identify STUDIO resources and URLs; the live-mode deployment path is not evidence of dedicated FreddStore production readiness.
 - No production merchant credentials, account-region settings, settlement statement, or end-to-end live transaction evidence were reviewed.
 
 These are repository observations, not proof of what a specific PayFast merchant account or buyer country can use.
