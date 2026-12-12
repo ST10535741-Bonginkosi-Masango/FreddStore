@@ -25,7 +25,7 @@ export async function GET({ request, params }) {
       return json({ error: "Invalid order reference." }, 400);
     }
 
-    const database = env.studio_orders;
+    const database = env.freddstore_orders;
 
     if (!database) {
       return json({ error: "Order service unavailable." }, 503);
