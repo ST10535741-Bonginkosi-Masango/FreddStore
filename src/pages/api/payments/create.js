@@ -178,7 +178,7 @@ export async function POST({ request }) {
       }, 503);
     }
 
-    const database = env.studio_orders;
+    const database = env.freddstore_orders;
 
     if (!database) {
       return json({ error: "Order service unavailable." }, 503);
