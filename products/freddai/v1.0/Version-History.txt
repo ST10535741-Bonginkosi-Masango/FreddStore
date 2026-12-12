@@ -1,0 +1,7 @@
+FREDD AI WORKFLOW LIBRARY — VERSION HISTORY
+
+Version 1.0.0 — 12 December 2026
+- Initial release candidate with 20 platform-neutral workflows across four categories.
+- Added fictional examples, privacy warnings, verification checklists and correction paths.
+- Provider/model execution testing not run; compatibility is not claimed.
+- Commercial release remains subject to rights, licence, support and customer validation review.
