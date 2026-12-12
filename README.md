@@ -23,13 +23,17 @@ Astro serves the local development site at `http://localhost:4321`.
 
 ## Cloudflare and payments
 
-The Wrangler configurations have not yet been provisioned for FreddStore.
-They still reference STUDIO's Worker, D1 database, KV namespace, and site URL;
-the production configuration selects live PayFast mode. Do not deploy either
-configuration until those bindings and URLs have been replaced with dedicated
-FreddStore resources and the production payment credentials have been
-confirmed.
+FreddStore must use its own Worker, D1 database, and KV namespace. The
+checked-in Wrangler files intentionally contain placeholder resource IDs and
+an invalid site origin until the owner provisions dedicated FreddStore
+resources. The production deployment command runs a preflight and refuses to
+deploy while placeholders remain.
 
-Configure PayFast credentials as Worker secrets, never in this repository.
-Apply the D1 migrations to the intended FreddStore database before enabling
-order or payment routes.
+Follow [the Cloudflare provisioning and deployment guide](docs/deployment/cloudflare.md)
+to create resources, replace IDs and the canonical HTTPS origin, configure
+PayFast sandbox secrets, and apply D1 migrations.
+
+PayFast production mode is deliberately disabled in the production config.
+A live-payment cutover requires a separate reviewed change and explicit owner
+approval. Configure all PayFast credentials as Worker secrets, never in this
+repository.
