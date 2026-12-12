@@ -22,6 +22,15 @@ Start Here, Dashboard, Tasks, Projects, Weekly Plan and Goals. The workbook incl
 
 ## Setup
 
+From the repository root, install the workbook dependency and generate the XLSX:
+
+```powershell
+python -m pip install -r products/freddflow/v1.0/requirements.txt
+python scripts/build-freddflow.py
+```
+
+Then:
+
 1. Copy the workbook before editing.
 2. Replace fictional sample records and retain unique IDs.
 3. Link tasks and goals to projects using Project ID.
@@ -34,4 +43,4 @@ v1.0 does not include calendar sync, automated reminders, an embedded AI assista
 
 ## Quality status
 
-The workbook generator is validated for sheet structure, core formulas, sample rows and data validations. The repository test checks CSV schemas and release documentation. Cross-application visual QA in live Google Sheets and native Notion template publishing remain release follow-ups.
+The workbook generator validates sheet structure, core formulas, sample rows and data validations. The repository tests check CSV schemas and release documentation. Cross-application visual QA in live Google Sheets and native Notion template publishing remain release follow-ups.
