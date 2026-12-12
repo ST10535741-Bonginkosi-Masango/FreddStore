@@ -1,12 +1,48 @@
-import { readFile } from "node:fs/promises";
+import { lstat, readFile, realpath } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const configPath = process.argv[2];
-if (!configPath) {
-  console.error("Usage: node scripts/check-cloudflare-config.mjs <wrangler-config>");
-  process.exit(2);
+const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const allowedConfigs = new Set(["wrangler.jsonc", "wrangler.production.jsonc"]);
+const [configArgument, ...extraArguments] = process.argv.slice(2);
+
+function fail(message, exitCode = 2) {
+  console.error(message);
+  process.exit(exitCode);
 }
 
-const config = JSON.parse(await readFile(configPath, "utf8"));
+if (!configArgument || extraArguments.length > 0) {
+  fail("Usage: node scripts/check-cloudflare-config.mjs <wrangler.jsonc|wrangler.production.jsonc>");
+}
+
+if (!allowedConfigs.has(configArgument)) {
+  fail("Invalid configuration argument. Only wrangler.jsonc and wrangler.production.jsonc are allowed.");
+}
+
+const configPath = path.join(repositoryRoot, configArgument);
+
+try {
+  const metadata = await lstat(configPath);
+  if (!metadata.isFile() || metadata.isSymbolicLink()) {
+    fail("Configuration must be a regular file, not a symbolic link.");
+  }
+
+  const resolvedPath = await realpath(configPath);
+  if (resolvedPath !== configPath) {
+    fail("Configuration path must resolve to the expected repository configuration file.");
+  }
+} catch (error) {
+  if (error?.code === "ERR_PROCESS_EXIT") throw error;
+  fail("Unable to access the expected configuration file.");
+}
+
+let config;
+try {
+  config = JSON.parse(await readFile(configPath, "utf8"));
+} catch {
+  fail("Configuration file is not valid JSON.");
+}
+
 const errors = [];
 const isZero = (value) => /^0+$/.test(String(value ?? ""));
 const isHexId = (value, length) => new RegExp(`^[a-f0-9]{${length}}$`, "i").test(String(value ?? ""));
@@ -44,9 +80,9 @@ try {
 }
 
 if (errors.length) {
-  console.error(`Cloudflare deployment preflight failed for ${configPath}:`);
+  console.error(`Cloudflare deployment preflight failed for ${configArgument}:`);
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
 
-console.log(`Cloudflare deployment preflight passed for ${configPath} (PayFast sandbox mode).`);
+console.log(`Cloudflare deployment preflight passed for ${configArgument} (PayFast sandbox mode).`);
