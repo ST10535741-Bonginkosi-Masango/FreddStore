@@ -1,123 +1,52 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const highlights = [
-  { image: "/images/portfolio/1.2.jpeg", alt: "Selected STUDIO photography" },
-  { image: "/images/portfolio/1.13.jpeg", alt: "Selected STUDIO photography" },
-  { image: "/images/portfolio/2.1.jpeg", alt: "Double exposure photographic artwork" }
-];
+import { products } from "../lib/marketplace.js";
 ---
-
-<BaseLayout
-  title="STUDIO. | Photography & Visual Stories"
-  description="Explore photography, visual stories and double exposure work by STUDIO."
->
-  <section class="home-hero">
-    <div class="hero-copy">
-      <span class="eyebrow">Photography · Visual storytelling</span>
-      <h1>Images that hold a feeling.</h1>
-      <p>
-        A collection of portraits, moments and layered perspectives.
-        Explore the work, look closer and discover the stories within each frame.
-      </p>
-      <div class="hero-actions">
-        <a class="button" href="/gallery/">EXPLORE THE WORK <span aria-hidden="true">↗</span></a>
-        <a class="quiet-link" href="/about/">ABOUT STUDIO.</a>
-      </div>
-      <span class="hero-index">01 / THE COLLECTION</span>
-    </div>
-    <div class="hero-art">
-      <img src="/images/portfolio/1.2.jpeg" alt="Portrait from the STUDIO photography collection" fetchpriority="high" />
-      <span class="art-note">A study in presence<br />and perspective.</span>
-    </div>
-  </section>
-
-  <section class="work-preview">
-    <div class="section-topline">
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-grid">
       <div>
-        <span class="eyebrow">A closer look</span>
-        <h2>Selected work<span class="accent">.</span></h2>
+        <span class="eyebrow">Digital tools · AI resources · Practical systems</span>
+        <h1>Make good work <span>happen.</span></h1>
+        <p class="hero-copy">FreddStore brings together practical digital products that help you work, study, create and build with more clarity.</p>
+        <div class="hero-actions">
+          <a class="button" href="/shop/">Explore the products <span aria-hidden="true">↗</span></a>
+          <a class="button-secondary" href="/about/">Why FreddStore</a>
+        </div>
       </div>
-      <a class="text-link" href="/gallery/">VIEW ALL WORK ↗</a>
-    </div>
-    <div class="preview-grid">
-      {highlights.map((item, index) => (
-        <a class:list={["preview-card", index === 1 && "preview-card-tall"]} href="/gallery/">
-          <img src={item.image} alt={item.alt} loading="lazy" />
-          <span class="preview-number">0{index + 1}</span>
-        </a>
-      ))}
+      <div class="hero-panel" aria-label="FreddStore product categories">
+        <div class="panel-top"><span>The FreddStore toolkit</span><span>01 — 03</span></div>
+        <div class="panel-graphic">
+          <div class="panel-row"><strong>FreddFlow</strong><span>Organise the work ↗</span></div>
+          <div class="panel-row"><strong>FreddAI</strong><span>Work smarter with AI ↗</span></div>
+          <div class="panel-row"><strong>FreddLaunch</strong><span>Build and launch ↗</span></div>
+        </div>
+        <div class="panel-foot">Useful systems. Clear instructions. Built for real work.</div>
+      </div>
     </div>
   </section>
-
-  <section class="home-statement">
-    <span class="eyebrow">The visual journal</span>
-    <p>Different moments.<br /><em>More than one perspective.</em></p>
-    <a class="button button-light" href="/gallery/">DISCOVER THE GALLERY ↗</a>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div><span class="eyebrow">The first collection</span><h2>Tools with a job to do.</h2></div>
+        <a class="header-link" href="/shop/">View all products ↗</a>
+      </div>
+      <div class="product-grid">
+        {products.map((product) => (
+          <a class="product-card" href={`/product/${product.slug}/`}>
+            <div class="product-number"><span>{product.category}</span><span>{product.number}</span></div>
+            <h3>{product.name}</h3>
+            <p>{product.summary}</p>
+            <span class="card-link">Explore product ↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="statement">
+    <div class="container statement-inner">
+      <div><span class="eyebrow">Built for momentum</span><h2>Less guesswork. More progress.</h2></div>
+      <a class="button" href="/shop/">Find your next tool ↗</a>
+    </div>
   </section>
 </BaseLayout>
-
-<style>
-  .hero-copy { animation: home-copy-enter .7s both; }
-  .hero-art { animation: home-image-enter .85s .12s both; }
-  @keyframes home-copy-enter {
-    from { opacity:0; transform:translateY(18px); }
-    to { opacity:1; transform:translateY(0); }
-  }
-  @keyframes home-image-enter {
-    from { opacity:0; clip-path:inset(0 0 0 12%); }
-    to { opacity:1; clip-path:inset(0); }
-  }
-  .home-hero { min-height: 690px; display:grid; grid-template-columns: .92fr 1.08fr; gap: clamp(35px,7vw,110px); align-items:center; padding: 72px 9% 86px; }
-  .hero-copy { position:relative; padding: 25px 0 55px; }
-  .hero-copy h1 { max-width:590px; margin:24px 0; font-size:clamp(3.25rem,7vw,5.75rem); line-height:.99; letter-spacing:-2.8px; }
-  .hero-copy > p { max-width:430px; color:var(--muted); font-size:0.9375rem; line-height:1.9; }
-  .hero-actions { display:flex; align-items:center; gap:28px; flex-wrap:wrap; margin-top:32px; }
-  .quiet-link { font-size:0.6875rem; letter-spacing:1.4px; border-bottom:1px solid var(--text); padding-bottom:7px; }
-  .hero-index { position:absolute; bottom:0; left:0; color:var(--muted); font-size:0.625rem; letter-spacing:2px; }
-  .hero-art { position:relative; min-height:520px; background:#d8d1c6; }
-  .hero-art img { width:100%; height: min(66vw,610px); min-height:520px; object-fit:cover; object-position:center 35%; }
-  .art-note { position:absolute; right:-18px; bottom:28px; padding:18px 22px; background:var(--background); font-family:var(--serif); font-size:1.0625rem; line-height:1.35; }
-  .work-preview { padding:90px 9% 110px; }
-  .section-topline { display:flex; align-items:end; justify-content:space-between; gap:25px; margin-bottom:34px; }
-  .section-topline h2 { margin:12px 0 0; font-size:clamp(2.375rem,5vw,3.75rem); letter-spacing:-1.5px; }
-  .accent { color:#a54c3c; }
-  .preview-grid { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:18px; align-items:start; }
-  .preview-card { position:relative; display:block; overflow:hidden; background:#e7e2d9; }
-  .preview-card img { width:100%; height:350px; object-fit:cover; transition:transform .65s ease; }
-  .preview-card-tall { margin-top:55px; }
-  .preview-card-tall img { height:410px; }
-  .preview-card:hover img { transform:scale(1.035); }
-  .preview-number { position:absolute; left:16px; bottom:14px; color:white; font-size:0.625rem; letter-spacing:2px; text-shadow:0 1px 8px #000; }
-  .home-statement { padding:100px 20px; background:#24231f; color:#f8f7f3; text-align:center; }
-  .home-statement .eyebrow { color:#b8b1a6; }
-  .home-statement > p { margin:22px auto 32px; font-family:var(--serif); font-size:clamp(2.375rem,6vw,4.25rem); line-height:1.13; }
-  .home-statement em { color:#c8a99c; font-weight:400; }
-  .button-light { border-color:#f8f7f3; background:#f8f7f3; color:#24231f; }
-  .button-light:hover { background:transparent; color:#f8f7f3; }
-  @media(max-width:800px) {
-    .home-hero { grid-template-columns:1fr; padding:58px 7% 70px; gap:35px; }
-    .hero-copy { padding-bottom:50px; }
-    .hero-art img { height:115vw; min-height:360px; max-height:560px; }
-    .art-note { right:10px; }
-    .work-preview { padding:65px 7% 75px; }
-    .preview-grid { grid-template-columns:1fr 1fr; gap:12px; }
-    .preview-card img,.preview-card-tall img { height:270px; }
-    .preview-card-tall { margin-top:35px; }
-  }
-  @media(max-width:480px) {
-    .hero-copy h1 { letter-spacing:-1.6px; }
-    .section-topline { align-items:flex-start; flex-direction:column; }
-    .preview-grid { grid-template-columns:1fr; }
-    .preview-card-tall { margin-top:0; }
-    .preview-card img,.preview-card-tall img { height:390px; }
-    .home-statement { padding:75px 22px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-copy, .hero-art { animation: none; }
-    .preview-card img { transition: none; }
-    .preview-card:hover img { transform: none; }
-  }
-
-</style>
