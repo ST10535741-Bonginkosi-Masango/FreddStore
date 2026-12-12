@@ -1,0 +1,11 @@
+FREDDAI CUSTOMER LICENCE — PROPOSED DRAFT, VERSION 1.0
+
+IMPORTANT: This is a proposed plain-language licence for review. It is not approved legal text and must not be treated as final or published until the owner and qualified counsel approve it for the intended markets.
+
+Subject to the final terms supplied at purchase, the proposed grant is a limited, non-exclusive, non-transferable licence for the purchaser to use the included workflow text and documentation for the purchaser's own personal or internal business activities.
+
+The purchaser must not resell, sublicense, publish, redistribute, or package the files as a competing prompt/workflow library. The purchaser must not remove ownership or attribution notices. Any rights in third-party names, services or marks remain with their respective owners.
+
+No provider endorsement, model compatibility, accuracy, revenue, productivity or business outcome is guaranteed. The customer must review outputs, respect third-party rights and comply with the terms of any AI provider they choose.
+
+This draft does not determine mandatory consumer rights, refund rights, statutory warranties, governing law or other legal obligations. Those terms require qualified legal review and must be finalized before commercial release.
