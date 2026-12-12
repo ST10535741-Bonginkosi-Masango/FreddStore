@@ -345,4 +345,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       font-size: 1.875rem;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-information, .form-container { animation: none; }
+  }
+
 </style>

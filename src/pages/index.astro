@@ -113,4 +113,11 @@ const highlights = [
     .preview-card img,.preview-card-tall img { height:390px; }
     .home-statement { padding:75px 22px; }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-copy, .hero-art { animation: none; }
+    .preview-card img { transition: none; }
+    .preview-card:hover img { transform: none; }
+  }
+
 </style>

@@ -389,4 +389,9 @@ const { product } = Astro.props;
       margin-top: 60px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .artwork-image img { transition: none; }
+  }
+
 </style>
