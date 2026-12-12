@@ -22,7 +22,7 @@ function setup() {
   const db = new DatabaseSync(":memory:");
   for (const file of ["0001_create_orders_table","0002_checkout_retries","0003_payment_handoff","0004_delivery_revision","0005_rejected_checkout_keys"]) db.exec(readFileSync(new URL("../migrations/"+file+".sql",import.meta.url),"utf8"));
   Object.assign(env,{PAYFAST_MODE:"sandbox", PAYFAST_MERCHANT_ID:"fixture", PAYFAST_MERCHANT_KEY:"fixture", PAYFAST_SITE_URL:origin,
-    studio_orders:{prepare(sql) {const stmt=db.prepare(sql);return {bind(...args){return {
+    freddstore_orders:{prepare(sql) {const stmt=db.prepare(sql);return {bind(...args){return {
       first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>({meta:stmt.run(...args)})};}};},
     batch(statements){db.exec("BEGIN");try {statements.forEach(s=>s.run());db.exec("COMMIT");}catch(e){db.exec("ROLLBACK");throw e;}}}});
   return db;
@@ -195,8 +195,8 @@ test("PayFast hosted-payment signature follows documented field order and encodi
 test("payment creation will not claim a handoff using a stale customer snapshot",async()=>{
   const db=setup();
   const reference=(await (await order(request({customer,items}))).json()).order.reference;
-  const original=env.studio_orders.prepare;
-  env.studio_orders.prepare=sql=>{
+  const original=env.freddstore_orders.prepare;
+  env.freddstore_orders.prepare=sql=>{
     const statement=original(sql);
     if (sql.includes("SET last_payment_handoff")) {
       // A correction won the race after payment creation read the order.
@@ -206,7 +206,7 @@ test("payment creation will not claim a handoff using a stale customer snapshot"
   };
   assert.equal((await payment(request({reference,acceptedDigest:db.prepare("SELECT request_digest FROM orders WHERE id=?").get(reference).request_digest}))).status,409);
   assert.equal(db.prepare("select last_payment_handoff from orders where id=?").get(reference).last_payment_handoff,null);
-  env.studio_orders.prepare=original;
+  env.freddstore_orders.prepare=original;
   assert.equal((await payment(request({reference,acceptedDigest:db.prepare("SELECT request_digest FROM orders WHERE id=?").get(reference).request_digest}))).status,200);
 });
 

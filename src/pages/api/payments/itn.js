@@ -335,7 +335,7 @@ export async function POST({ request }) {
       return response(400, "Invalid order reference.");
     }
 
-    const database = env.studio_orders;
+    const database = env.freddstore_orders;
 
     if (!database) {
       return response(
