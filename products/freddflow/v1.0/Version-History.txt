@@ -1,0 +1,8 @@
+FreddFlow version history
+
+v1.0.0 — 2026-12-12
+- Initial workbook structure: Dashboard, Tasks, Projects, Weekly Plan, Goals and Start Here.
+- Added fictional sample records, filters, status/priority validation and dashboard formulas.
+- Added CSV import kit and Notion setup guide.
+- Added customer quick-start and proposed licence.
+- Documented compatibility and scope limitations.
