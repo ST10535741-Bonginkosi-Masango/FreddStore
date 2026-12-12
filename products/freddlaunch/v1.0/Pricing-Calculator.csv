@@ -1,0 +1,2 @@
+Product,Unit price (USD),Units,Discounts (USD),Refunds (USD),Net sales before tax (USD),Processor fee (USD),Platform fee (USD),Other variable cost (USD),Contribution before income tax (USD),Tax collected (USD),Tax remitted (USD),Tax balance to reconcile (USD),Fee/tax source and date,Assumptions
+Fictional starter planner,20,10,10,20,=B2*C2-D2,5,2,30,=F2-E2-G2-H2-I2,4,0,=K2-L2,,"Fictional hand-check example only; replace every input. Fees, taxes and prices are not current advice."
