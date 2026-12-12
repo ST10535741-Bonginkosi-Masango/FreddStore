@@ -263,7 +263,7 @@ export async function POST({ request }) {
 
       m_payment_id: reference,
       amount: amount.toFixed(2),
-      item_name: `STUDIO. order ${reference}`,
+      item_name: `FreddStore order ${reference}`,
     };
 
     // Trim values and drop blanks so signed data === posted data.
@@ -283,7 +283,7 @@ export async function POST({ request }) {
         AND last_payment_handoff IS NULL
     `).bind(reference, order.request_digest).run();
     if (claim.meta?.changes !== 1) {
-      return json({ error: "A payment handoff has already been issued for this order. Check your order status before attempting another payment, or contact STUDIO for assistance." }, 409);
+      return json({ error: "A payment handoff has already been issued for this order. Check your order status before attempting another payment, or contact FreddStore support." }, 409);
     }
 
     return json({
