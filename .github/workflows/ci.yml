@@ -2,16 +2,17 @@ name: CI
 
 on:
   push:
-    branches: ["main", "fix/**"]
+    branches: ["main", "fix/**", "ci/**"]
   pull_request:
     branches: ["main"]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  test-and-build:
+  test-and-package:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -21,11 +22,35 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - name: Install dependencies
+      - name: Install Node dependencies
         run: npm ci
       - name: Audit production and development dependencies
         run: npm audit --audit-level=high
-      - name: Run unit tests
+      - name: Run Node unit tests
         run: npm test
       - name: Build Astro site
         run: npm run build
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FreddFlow workbook dependency
+        run: python -m pip install --only-binary=:all: -r products/freddflow/v1.0/requirements.txt
+      - name: Generate and validate FreddFlow workbook
+        run: python scripts/build-freddflow.py
+      - name: Run Python package and manifest tests
+        run: python -m unittest discover -s test -p "test_*.py"
+      - name: Build all three product archives
+        run: |
+          python scripts/package_products.py --product freddflow
+          python scripts/package_products.py --product freddai
+          python scripts/package_products.py --product freddlaunch
+      - name: Verify archives and write release report
+        run: python scripts/verify_release_packages.py
+      - name: Upload product archives and verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: freddstore-product-release-candidate
+          path: release-packages/
+          if-no-files-found: error
+          retention-days: 14

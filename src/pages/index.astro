@@ -58,6 +58,16 @@ const highlights = [
 </BaseLayout>
 
 <style>
+  .hero-copy { animation: home-copy-enter .7s both; }
+  .hero-art { animation: home-image-enter .85s .12s both; }
+  @keyframes home-copy-enter {
+    from { opacity:0; transform:translateY(18px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes home-image-enter {
+    from { opacity:0; clip-path:inset(0 0 0 12%); }
+    to { opacity:1; clip-path:inset(0); }
+  }
   .home-hero { min-height: 690px; display:grid; grid-template-columns: .92fr 1.08fr; gap: clamp(35px,7vw,110px); align-items:center; padding: 72px 9% 86px; }
   .hero-copy { position:relative; padding: 25px 0 55px; }
   .hero-copy h1 { max-width:590px; margin:24px 0; font-size:clamp(3.25rem,7vw,5.75rem); line-height:.99; letter-spacing:-2.8px; }
