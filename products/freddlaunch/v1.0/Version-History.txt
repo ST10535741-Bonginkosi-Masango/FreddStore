@@ -1,0 +1,7 @@
+FREDDLAUNCH WORKBOOK AND TEMPLATE KIT — VERSION HISTORY
+
+Version 1.0.0 — 12 December 2026
+- Initial CSV-importable product brief, research log, validation scorecard, pricing calculator, launch checklist and 30-day content calendar.
+- Added fictional case-study walkthrough and import/formula verification guidance.
+- Spreadsheet application QA and customer usability testing remain release gates.
+- Commercial release remains subject to rights, licence, support and legal/tax review.
