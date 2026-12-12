@@ -81,6 +81,10 @@ function createSignature(fields, passphrase) {
     parts.push(`passphrase=${phpEncode(passphrase)}`);
   }
 
+  // SECURITY REVIEW: PayFast's documented hosted-payment form protocol requires
+  // an MD5 signature in the exact documented field order. This is protocol
+  // compatibility, not password storage or a reusable security hash. Do not
+  // substitute SHA-256 unless PayFast introduces a compatible signature version.
   return createHash("md5")
     .update(parts.join("&"), "utf8")
     .digest("hex");
@@ -232,7 +236,7 @@ export async function POST({ request }) {
     if (
       !customerEmail ||
       customerEmail.length > 100 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)
+      !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(customerEmail)
     ) {
       return json({ error: "Invalid customer email address." }, 500);
     }

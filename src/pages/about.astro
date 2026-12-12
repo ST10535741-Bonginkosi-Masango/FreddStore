@@ -163,7 +163,7 @@ const pageTitle = "About | STUDIO.";
 
 <style>
   @media (prefers-reduced-motion: no-preference) {
-    .about-reveal-ready .reveal-section:not(.is-visible) {
+    :global(html.about-reveal-ready) .reveal-section:not(.is-visible) {
       opacity: 0;
       transform: translateY(20px);
     }

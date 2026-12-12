@@ -32,7 +32,7 @@ export function calculateItems(items) {
         ? item.quantity
         : typeof item.quantity === "string" && /^\d+$/.test(item.quantity)
           ? Number(item.quantity)
-          : NaN;
+          : Number.NaN;
 
     if (!Object.hasOwn(PRODUCTS, slug)) {
       return { error: "A product in your cart is unavailable." };
