@@ -9,18 +9,7 @@ if (!configPath) {
 const config = JSON.parse(await readFile(configPath, "utf8"));
 const errors = [];
 const isZero = (value) => /^0+$/.test(String(value ?? ""));
-const isHexId = (value, length) => new RegExp(`^[a-f0-9]{${length}}import { readFile } from "node:fs/promises";
-
-const configPath = process.argv[2];
-if (!configPath) {
-  console.error("Usage: node scripts/check-cloudflare-config.mjs <wrangler-config>");
-  process.exit(2);
-}
-
-const config = JSON.parse(await readFile(configPath, "utf8"));
-const errors = [];
-const isZero = (value) => /^0+$/.test(String(value ?? ""));
-, "i").test(String(value ?? ""));
+const isHexId = (value, length) => new RegExp(`^[a-f0-9]{${length}}$`, "i").test(String(value ?? ""));
 const isUuid = (value) => /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(String(value ?? ""));
 
 if (config.name !== "freddstore") errors.push('Worker name must be "freddstore".');
@@ -41,7 +30,7 @@ if (!kv || !isHexId(kv.id, 32) || isZero(kv.id)) {
 }
 
 if (config.vars?.PAYFAST_MODE !== "sandbox") {
-  errors.push('Production deployment is sandbox-only until a separate, approved live-payment cutover.');
+  errors.push("Production deployment is sandbox-only until a separate, approved live-payment cutover.");
 }
 
 const siteUrl = config.vars?.PAYFAST_SITE_URL;
