@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: ["milestone-1/rename-and-clean", "fix/**", "ci/**"]
+    branches: ["main", "fix/**", "ci/**"]
   pull_request:
-    branches: ["milestone-1/rename-and-clean"]
+    branches: ["main"]
   workflow_dispatch:
 
 concurrency:
