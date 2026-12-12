@@ -25,7 +25,8 @@ Record evidence with the release version, archive SHA-256, tester, date, operati
 - [ ] Create new Relation properties from Tasks and Goals to Projects.
 - [ ] Match each relation using the imported Project ID text and verify every record before hiding the text property.
 - [ ] Create Priority options in the order High, Medium, Low.
-- [ ] Create Tasks — Open and verify Due Date ascending and Priority descending sorting.
+- [ ] Create Tasks — Open with the filter Status is not Done; sort by Due Date ascending and Priority ascending.
+- [ ] Confirm completed sample task T-003 is excluded and higher-priority tasks appear first when due dates match.
 - [ ] Record the Notion workspace/app version and test date. The package is an import guide, not a published Notion template link.
 
 ## FreddAI v1.0 — Workflow Library
