@@ -174,7 +174,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   function updateDeliveryProgress() {
     const requiredFields = [...customerFields.querySelectorAll("[required]")];
-    const completeFields = requiredFields.filter((field) => field.value.trim() && field.validity.valid).length;
+    const completeFields = requiredFields.filter((field) => {
+      const value = field.value.trim();
+      if (!value || !field.validity.valid) return false;
+      if (field.name === "phone") {
+        return /^\+?[0-9\s()-]{7,25}$/.test(value) &&
+          value.replace(/\D/g, "").length >= 7;
+      }
+      return true;
+    }).length;
     deliveryProgress.setAttribute("aria-valuenow", String(completeFields));
     deliveryProgress.querySelector("span").style.width = `${(completeFields / requiredFields.length) * 100}%`;
     deliveryProgressLabel.textContent = `${completeFields} of ${requiredFields.length} required details complete`;
