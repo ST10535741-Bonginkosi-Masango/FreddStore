@@ -1,0 +1,43 @@
+{
+  "freddflow": {
+    "version": "1.0.0",
+    "files": [
+      {"path": "products/freddflow/v1.0/README.md", "archive": "README.md"},
+      {"path": "products/freddflow/v1.0/Tasks.csv", "archive": "Tasks.csv"},
+      {"path": "products/freddflow/v1.0/Projects.csv", "archive": "Projects.csv"},
+      {"path": "products/freddflow/v1.0/Goals.csv", "archive": "Goals.csv"},
+      {"path": "products/freddflow/v1.0/Quick-Start.md", "archive": "Quick-Start.md"},
+      {"path": "products/freddflow/v1.0/Notion-Setup-Guide.md", "archive": "Notion-Setup-Guide.md"},
+      {"path": "products/freddflow/v1.0/FreddFlow-Google-Sheets.xlsx", "archive": "FreddFlow-Google-Sheets.xlsx"},
+      {"path": "products/freddflow/v1.0/Version-History.txt", "archive": "Version-History.txt"},
+      {"path": "products/freddflow/v1.0/License.txt", "archive": "License.txt"}
+    ]
+  },
+  "freddai": {
+    "version": "1.0.0",
+    "files": [
+      {"path": "products/freddai/v1.0/README.md", "archive": "README.md"},
+      {"path": "products/freddai/v1.0/Workflow-Library.json", "archive": "Workflow-Library.json"},
+      {"path": "products/freddai/v1.0/Quick-Start.md", "archive": "Quick-Start.md"},
+      {"path": "products/freddai/v1.0/Privacy-and-Safe-Use.md", "archive": "Privacy-and-Safe-Use.md"},
+      {"path": "products/freddai/v1.0/Version-History.txt", "archive": "Version-History.txt"},
+      {"path": "products/freddai/v1.0/License.txt", "archive": "License.txt"}
+    ]
+  },
+  "freddlaunch": {
+    "version": "1.0.0",
+    "files": [
+      {"path": "products/freddlaunch/v1.0/README.md", "archive": "README.md"},
+      {"path": "products/freddlaunch/v1.0/Validation-Scorecard.csv", "archive": "Validation-Scorecard.csv"},
+      {"path": "products/freddlaunch/v1.0/Research-Log.csv", "archive": "Research-Log.csv"},
+      {"path": "products/freddlaunch/v1.0/Pricing-Calculator.csv", "archive": "Pricing-Calculator.csv"},
+      {"path": "products/freddlaunch/v1.0/Product-Brief.csv", "archive": "Product-Brief.csv"},
+      {"path": "products/freddlaunch/v1.0/Launch-Checklist.csv", "archive": "Launch-Checklist.csv"},
+      {"path": "products/freddlaunch/v1.0/30-Day-Content-Calendar.csv", "archive": "30-Day-Content-Calendar.csv"},
+      {"path": "products/freddlaunch/v1.0/Sample-Case-Study.md", "archive": "Sample-Case-Study.md"},
+      {"path": "products/freddlaunch/v1.0/Quick-Start.md", "archive": "Quick-Start.md"},
+      {"path": "products/freddlaunch/v1.0/Version-History.txt", "archive": "Version-History.txt"},
+      {"path": "products/freddlaunch/v1.0/License.txt", "archive": "License.txt"}
+    ]
+  }
+}
