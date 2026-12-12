@@ -12,6 +12,8 @@
 - PRs #1–#15 are merged into the default branch. The latest audited commit is the merge commit for PR #12, the manifest-driven product packager.
 - Do not create or assume a separate `main` branch as part of release hardening. Continue using the configured default branch unless the repository owner explicitly changes it.
 
+A separate `milestone-2-page-effects` branch exists. At audit time it is **diverged** from the default branch: it is 1 commit ahead and 47 commits behind, with the one ahead commit touching nine Astro page files. It appears to be a separate storefront/UI workstream. These release-hardening PRs deliberately target the default branch and do not merge, reset or modify that UI branch. Reconcile it separately before treating the two branches as one release line.
+
 ## Build and test entry points
 
 The root `package.json` defines:
