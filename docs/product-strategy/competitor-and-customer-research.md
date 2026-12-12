@@ -100,6 +100,8 @@ These prices are proposed test points in USD, not conclusions from comparable sa
 | FreddLaunch | $29 | Multi-file research, pricing and launch toolkit | Test $24 vs $29 vs $39 |
 | Complete Collection | $59 | $72 individual total; $13 bundle saving | Track bundle take-rate and contribution margin |
 
+During FreddFlow price tests, recalculate the displayed individual total and bundle saving for each test variant. At $15 for FreddFlow, the individual total is $68 and the $59 bundle saves $9; do not show the $13 reference-price saving on that variant.
+
 Do not interpret a low price as proof of weak quality or a high price as proof of premium demand. Track net revenue after discounts, payment fees, taxes collected/remitted by the platform, refunds and support costs.
 
 ## 5. Customer research plan — not yet completed
