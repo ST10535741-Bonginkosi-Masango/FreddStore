@@ -9,7 +9,19 @@ if (!configPath) {
 const config = JSON.parse(await readFile(configPath, "utf8"));
 const errors = [];
 const isZero = (value) => /^0+$/.test(String(value ?? ""));
-const isHexId = (value, length) => new RegExp(`^[a-f0-9]{${length}}$`, "i").test(String(value ?? ""));
+const isHexId = (value, length) => new RegExp(`^[a-f0-9]{${length}}import { readFile } from "node:fs/promises";
+
+const configPath = process.argv[2];
+if (!configPath) {
+  console.error("Usage: node scripts/check-cloudflare-config.mjs <wrangler-config>");
+  process.exit(2);
+}
+
+const config = JSON.parse(await readFile(configPath, "utf8"));
+const errors = [];
+const isZero = (value) => /^0+$/.test(String(value ?? ""));
+, "i").test(String(value ?? ""));
+const isUuid = (value) => /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(String(value ?? ""));
 
 if (config.name !== "freddstore") errors.push('Worker name must be "freddstore".');
 
@@ -18,7 +30,7 @@ if (!d1) {
   errors.push('Missing D1 binding "freddstore_orders".');
 } else {
   if (d1.database_name !== "freddstore-orders") errors.push('D1 database_name must be "freddstore-orders".');
-  if (!isHexId(d1.database_id, 36) || isZero(d1.database_id.replaceAll("-", ""))) {
+  if (!isUuid(d1.database_id) || isZero(d1.database_id.replaceAll("-", ""))) {
     errors.push("Replace the placeholder D1 database_id with the ID of the dedicated FreddStore database.");
   }
 }
