@@ -1,0 +1,12 @@
+Phase,Task,Owner,Due date,Status,Evidence/link,Blocker or note
+Validation,Write a problem hypothesis,,,,,Do not label as a customer finding without evidence
+Validation,Interview target users about recent behavior,,,,,Use non-leading questions
+Research,Record competitor source URL and observation date,,,,,
+Planning,Approve product scope and non-goals,,,,,
+Build,Complete working files and sample data,,,,,
+Quality,Test formulas against hand-calculated examples,,,,,
+Rights,Verify ownership and third-party permissions,,,,,
+Commercial,Obtain terms/refund and tax review,,,,,
+Delivery,Test download from a clean customer session,,,,,
+Launch,Approve product page claims and images,,,,,
+Review,Record refunds, support themes and customer feedback,,,,,Do not infer causation from small samples

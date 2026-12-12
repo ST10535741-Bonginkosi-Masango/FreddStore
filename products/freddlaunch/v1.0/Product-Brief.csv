@@ -1,0 +1,11 @@
+Field,Prompt,Example (fictional)
+Product name,What will the customer call it?,Pocket Study Planner
+Target user,Who has the problem?,Learner organizing a weekly study plan
+Recent problem,What recent behavior shows the need?,Uses scattered notes to plan revision
+Outcome,What task should the product help complete?,Create a weekly study plan from fixed commitments
+Included files,What usable files are included?,One planning workbook and quick-start guide
+Requirements,What accounts/software are needed?,Spreadsheet application that imports CSV
+Scope,What is deliberately included?,Weekly schedule and revision checklist
+Non-goals,What will it not do?,No calendar sync or automated reminders
+Evidence,Which dated observations support the brief?,Hypothesis only; customer validation pending
+Version/update plan,How are changes identified?,Version 1.0; record material changes in a changelog
