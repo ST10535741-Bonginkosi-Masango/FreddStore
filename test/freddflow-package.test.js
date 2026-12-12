@@ -26,10 +26,18 @@ test('FreddFlow documentation discloses product limits and Notion import status'
   const notion = read('products/freddflow/v1.0/Notion-Setup-Guide.md');
   const quickStart = read('products/freddflow/v1.0/Quick-Start.md');
   const licence = read('products/freddflow/v1.0/License.txt');
+  const builder = read('scripts/build-freddflow.py');
 
   assert.match(readme, /calendar sync/i);
+  assert.match(readme, /python -m pip install -r products\/freddflow\/v1\.0\/requirements\.txt/);
+  assert.match(readme, /python scripts\/build-freddflow\.py/);
   assert.match(readme, /not a published Notion template URL/i);
-  assert.match(notion, /import/i);
+  assert.match(notion, /Project ID: \*\*Text\*\*/);
+  assert.match(notion, /Priority.*\*\*High, Medium, Low\*\*/);
+  assert.match(notion, /sort by Due Date ascending and Priority descending/i);
+  assert.match(quickStart, /1,048,576/);
+  assert.match(builder, /B2:B\{MAX_DATA_ROW\}/);
+  assert.match(builder, /D2:D\{MAX_DATA_ROW\}/);
   assert.match(quickStart, /does not sync calendars/i);
   assert.match(licence, /proposed/i);
 });
