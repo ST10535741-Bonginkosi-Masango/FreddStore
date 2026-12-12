@@ -1,0 +1,32 @@
+export const products = [
+  {
+    slug: "freddflow",
+    name: "FreddFlow",
+    category: "Productivity system",
+    summary: "A practical system for turning scattered tasks, projects and priorities into a clear workflow.",
+    description: "FreddFlow is a structured workflow toolkit for people who want to plan projects, manage tasks and keep important work moving.",
+    includes: ["Project and task planning templates", "A repeatable weekly workflow", "Quick-start guidance"],
+    status: "Preparing for release",
+    number: "01",
+  },
+  {
+    slug: "freddai",
+    name: "FreddAI",
+    category: "AI workflow toolkit",
+    summary: "Practical AI workflows and reusable prompts for everyday work.",
+    description: "FreddAI is a practical collection of AI-assisted workflows designed to help people research, write, organise and complete work more effectively.",
+    includes: ["Reusable AI workflows", "Prompt and usage guidance", "Responsible-use notes"],
+    status: "Preparing for release",
+    number: "02",
+  },
+  {
+    slug: "freddlaunch",
+    name: "FreddLaunch",
+    category: "Business launch toolkit",
+    summary: "A guided toolkit for shaping, preparing and launching a small digital business.",
+    description: "FreddLaunch brings the early work of launching a business into one practical system, from clarifying an offer to planning content and tracking launch tasks.",
+    includes: ["Launch planning checklist", "Content calendar", "Pricing and product brief worksheets"],
+    status: "Preparing for release",
+    number: "03",
+  },
+];
