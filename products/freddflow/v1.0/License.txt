@@ -1,0 +1,13 @@
+FREDFLOW CUSTOMER LICENCE — VERSION 1.0
+
+This proposed plain-language licence applies to FreddFlow v1.0 digital files supplied by FreddStore. It requires review for the laws and checkout terms applicable to the seller and customer before commercial release.
+
+You may use the files for your own personal or internal business planning, make copies for your own use, and edit/adapt the files for your own workflow.
+
+You may not resell, redistribute, publish, share download links, sublicense, claim authorship of the original product, or include the files in another product or template library for distribution.
+
+The product is a planning aid and does not guarantee productivity, academic, financial or business outcomes. The customer is responsible for maintaining backups and checking suitability for their needs.
+
+Third-party platform names describe compatibility only. FreddStore is not affiliated with or endorsed by Notion, Google or Microsoft.
+
+This is a proposed product licence, not legal advice or a substitute for final legal review.

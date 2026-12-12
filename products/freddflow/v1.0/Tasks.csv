@@ -1,0 +1,11 @@
+Task ID,Task,Project ID,Status,Priority,Due Date,Est. Hours,Next Action / Notes,Category
+T-001,Map exam topics,P-001,In progress,High,2026-12-14,1.5,List topics for each module,Study
+T-002,Create revision blocks,P-001,Not started,Medium,2026-12-15,1.0,Reserve realistic sessions,Study
+T-003,Review client brief,P-002,Done,High,2026-12-12,0.5,Confirm goals and audience,Client
+T-004,Draft homepage outline,P-002,In progress,High,2026-12-16,2.0,Use approved client requirements,Client
+T-005,Collect project screenshots,P-003,Not started,Low,2026-12-19,1.0,Use only shareable evidence,Portfolio
+T-006,Write weekly reflection,P-001,Not started,Low,2026-12-18,0.5,Record what worked and what did not,Study
+T-007,Check mobile layout notes,P-002,Not started,Medium,2026-12-17,1.0,Record issues for later review,Client
+T-008,Choose three portfolio cases,P-003,In progress,Medium,2026-12-22,1.0,Pick work with clear outcomes,Portfolio
+T-009,Plan three short sessions,P-004,Not started,Low,2026-12-21,0.5,Keep plan flexible,Personal
+T-010,Close open admin tasks,,Not started,Medium,2026-12-20,0.75,Use this as a general task example,Admin
