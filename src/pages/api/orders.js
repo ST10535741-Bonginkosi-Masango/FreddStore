@@ -189,7 +189,7 @@ async function handle({ request }) {
 
     const customer = validateCustomer(body.customer);
 
-    const database = env.studio_orders;
+    const database = env.freddstore_orders;
     if (!database) {
       return json({ error: "Order service unavailable." }, 503);
     }
