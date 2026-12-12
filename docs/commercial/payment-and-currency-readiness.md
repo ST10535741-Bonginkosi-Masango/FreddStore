@@ -1,6 +1,6 @@
 # Payment gateway and currency readiness
 
-**Review date:** 12 December 2026  
+**Review date:** 12 December 2026
 **Status:** Not approved for international launch. The default configuration uses PayFast sandbox mode; the production configuration selects live mode but still targets STUDIO resources. Provider-account and seller-country evidence were not supplied.
 
 ## What the repository currently demonstrates
