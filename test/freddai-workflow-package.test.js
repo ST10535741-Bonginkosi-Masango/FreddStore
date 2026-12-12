@@ -41,3 +41,9 @@ test("every workflow includes safe inputs, a usable instruction, examples and QA
     assert.equal(workflow.platformTesting.testedAt, null);
   }
 });
+
+test("FA-03 example reconciles the weekly capacity arithmetic", () => {
+  const workflow = workflows.find(({ id }) => id === "FA-03");
+  assert.ok(workflow);
+  assert.match(workflow.exampleOutput, /Eight hours remain unallocated/);
+});
