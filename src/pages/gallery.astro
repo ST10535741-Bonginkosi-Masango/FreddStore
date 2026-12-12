@@ -212,4 +212,11 @@ const doubleExposure = [
     .double-intro { text-align:left; }
     .double-intro > p { margin:0; }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collection-entering { animation: none; }
+    .photo-frame img { transition: none; }
+    .photo-card:hover .photo-frame img { transform: none; }
+  }
+
 </style>
