@@ -12,7 +12,11 @@ function payfastValidateUrl() {
   return null;
 }
 
-// PayFast's published ITN IPv4 ranges.
+// SECURITY REVIEW: This static allowlist is intentional. PayFast publishes these
+// exact ITN sender ranges and explicitly recommends that merchants whitelist them.
+// They are trusted source-network identifiers, not arbitrary destinations or user
+// input. Keep this list synchronized with PayFast's official "Ports and IP addresses"
+// documentation; do not remove it or resolve sender IPs through request-time DNS.
 const PAYFAST_IP_RANGES = [
   "197.97.145.144/28",
   "41.74.179.192/27",
@@ -44,6 +48,11 @@ function createSignature(entries, passphrase) {
     );
   }
 
+  // SECURITY REVIEW: PayFast's hosted-payment/ITN protocol explicitly specifies
+  // MD5 for this compatibility signature. This is not password hashing or a
+  // general-purpose integrity primitive. Replacing it with SHA-256 would cause
+  // PayFast signature verification to fail. ITNs are additionally checked using
+  // PayFast's server-side validation endpoint and the published sender-IP allowlist.
   return createHash("md5")
     .update(parts.join("&"), "utf8")
     .digest("hex");
