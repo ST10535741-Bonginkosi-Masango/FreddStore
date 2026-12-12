@@ -82,6 +82,12 @@ const collections = [
 
   .product {
     min-width: 0;
+    transition: transform 0.35s ease;
+  }
+
+  .product:hover,
+  .product:focus-visible {
+    transform: translateY(-5px);
   }
 
   .product-image {
@@ -98,6 +104,11 @@ const collections = [
 
   .product:hover .product-image img {
     transform: scale(1.04);
+  }
+
+  .product:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 6px;
   }
 
   .product h3 {

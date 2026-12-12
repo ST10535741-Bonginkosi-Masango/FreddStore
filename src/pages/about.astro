@@ -19,7 +19,7 @@ const pageTitle = "About | STUDIO.";
     </p>
   </section>
 
-  <section class="story-section">
+  <section class="story-section reveal-section">
     <div class="story-image">
       <img
         src="/images/portfolio/1.12.jpeg"
@@ -46,7 +46,7 @@ const pageTitle = "About | STUDIO.";
     </div>
   </section>
 
-  <section class="philosophy-section">
+  <section class="philosophy-section reveal-section">
     <p class="eyebrow">OUR PHILOSOPHY</p>
     <h2>Look closer. Feel more.</h2>
     <p>
@@ -56,7 +56,7 @@ const pageTitle = "About | STUDIO.";
     </p>
   </section>
 
-  <section class="process-section">
+  <section class="process-section reveal-section">
     <div class="process-heading">
       <p class="eyebrow">BEHIND THE SCENES</p>
       <h2>From a moment to a photograph.</h2>
@@ -112,7 +112,7 @@ const pageTitle = "About | STUDIO.";
     </div>
   </section>
 
-  <section class="inspiration-section">
+  <section class="inspiration-section reveal-section">
     <div class="inspiration-image">
       <img
         src="/images/portfolio/2.16.jpeg"
@@ -132,7 +132,7 @@ const pageTitle = "About | STUDIO.";
     </div>
   </section>
 
-  <section class="about-cta">
+  <section class="about-cta reveal-section">
     <p class="eyebrow">EXPLORE THE COLLECTION</p>
     <h2>Find something that speaks to you.</h2>
     <p>
@@ -143,7 +143,36 @@ const pageTitle = "About | STUDIO.";
   </section>
 </BaseLayout>
 
+<script>
+  const revealSections = document.querySelectorAll(".reveal-section");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    revealSections.forEach((section) => section.classList.add("is-visible"));
+  } else {
+    document.documentElement.classList.add("about-reveal-ready");
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealSections.forEach((section) => revealObserver.observe(section));
+  }
+</script>
+
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    .about-reveal-ready .reveal-section:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .reveal-section {
+      transition: opacity .55s ease, transform .55s ease;
+    }
+  }
+
   .about-hero {
     max-width: 900px;
     margin: 0 auto;
