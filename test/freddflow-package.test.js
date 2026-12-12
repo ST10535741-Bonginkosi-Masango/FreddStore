@@ -34,7 +34,7 @@ test('FreddFlow documentation discloses product limits and Notion import status'
   assert.match(readme, /not a published Notion template URL/i);
   assert.match(notion, /Project ID: \*\*Text\*\*/);
   assert.match(notion, /Priority.*\*\*High, Medium, Low\*\*/);
-  assert.match(notion, /sort by Due Date ascending and Priority descending/i);
+  assert.match(notion, /sort by Due Date ascending and Priority ascending/i);
   assert.match(quickStart, /1,048,576/);
   assert.match(builder, /B2:B\{MAX_DATA_ROW\}/);
   assert.match(builder, /D2:D\{MAX_DATA_ROW\}/);

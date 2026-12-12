@@ -42,11 +42,11 @@ Create a Notion page named **FreddFlow**. Import each CSV as a separate database
 
 ## 3. Create relations
 
-In Tasks, add a new Relation property pointing to Projects. Match each task to the project with the same Project ID text. In Goals, add a new Relation to Projects and match the relevant project using the Project ID text. Do not convert or delete the original text properties until every relation has been checked. After checking every relation, you may hide the original Project ID text property.
+In Tasks, add a new Relation property pointing to Projects. Match each task to the project with the same Project ID text. In Goals, add a new Relation to Projects and match the relevant project using the Project ID text. Do not convert or delete the original Project ID text properties until every relation has been checked. After checking every relation, you may hide the original Project ID text property.
 
 ## 4. Recommended views
 
-- **Tasks — Open:** Status is not Done; sort by Due Date ascending and Priority descending. Because the Priority options were created High, Medium, Low in that order, descending select-option order places High first.
+- **Tasks — Open:** Filter Status is not Done; sort by Due Date ascending and Priority ascending. With the options created High, Medium, Low, ascending select-option order places High first.
 - **Tasks — Today:** Due Date is today and Status is not Done.
 - **Tasks — Upcoming:** Due Date is within the next 7 days and Status is not Done.
 - **Tasks — Blocked:** Status is Blocked.
