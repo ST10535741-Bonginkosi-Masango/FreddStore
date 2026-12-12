@@ -1,12 +1,14 @@
 # FreddStore
 
-FreddStore is an Astro storefront running on Cloudflare Workers. The current
-checkout supports guest orders, Cloudflare D1 order storage, a browser cart,
-and PayFast hosted payments with server-side ITN verification.
+FreddStore is an international digital-products brand. It is being built around practical tools and AI-powered resources that help people work, study, create and run businesses more effectively.
 
-The current catalogue and storefront still contain STUDIO photography-print
-content. Product types, branding, and the next storefront design are pending
-owner decisions.
+## First product collection
+
+- **FreddFlow** — a productivity and workflow system.
+- **FreddAI** — an AI workflow toolkit.
+- **FreddLaunch** — a business launch toolkit.
+
+The storefront currently presents product information only. Purchases are intentionally disabled while product contents, final pricing, customer support, digital delivery and payment configuration are completed.
 
 ## Development
 
@@ -37,3 +39,6 @@ PayFast production mode is deliberately disabled in the production config.
 A live-payment cutover requires a separate reviewed change and explicit owner
 approval. Configure all PayFast credentials as Worker secrets, never in this
 repository.
+## Deployment and payments
+
+Do not deploy until dedicated FreddStore Cloudflare resources, environment configuration, migrations and payment settings have been reviewed and provisioned. Never commit payment credentials or Worker secrets.
