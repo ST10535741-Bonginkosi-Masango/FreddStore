@@ -39,7 +39,7 @@
     "privacyWarning": "Share only information needed for planning; omit employer, client or health details that are not necessary.",
     "instruction": "Build a weekly plan using only the constraints below. Respect fixed commitments and the available hours. Prioritize deadlines and stated importance, include breaks and buffer time, and flag work that does not fit instead of overbooking. Return day, time block, task and assumptions. Constraints: [paste].",
     "exampleInput": "Available: Mon-Fri 9-12. Fixed: Tue 10-11. Tasks: report 2h due Wed; email 1h; study 3h.",
-    "exampleOutput": "Mon 9-11 report; Mon 11-12 email. Tue 9-10 study; Tue 10-11 fixed commitment; Tue 11-12 study. Wed 9-10 study. One hour remains unallocated; verify whether the report deadline and study estimate are accurate.",
+    "exampleOutput": "Mon 9-11 report; Mon 11-12 email. Tue 9-10 study; Tue 10-11 fixed commitment; Tue 11-12 study. Wed 9-10 study. Eight hours remain unallocated; verify whether the report deadline and study estimate are accurate.",
     "verification": ["Fixed commitments are untouched.", "Scheduled time does not exceed stated availability.", "Estimates and unscheduled work are explicit."],
     "failureCorrection": "Ask it to total hours by day and remove any block that overlaps a commitment or exceeds capacity.",
     "platformTesting": {"status": "not-run", "providers": [], "testedAt": null}
