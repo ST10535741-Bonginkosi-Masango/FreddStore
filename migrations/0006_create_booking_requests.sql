@@ -1,6 +1,7 @@
 CREATE TABLE booking_requests (
   id TEXT PRIMARY KEY NOT NULL,
   access_token_hash TEXT NOT NULL,
+  submission_key TEXT NOT NULL UNIQUE,
   product_slug TEXT NOT NULL,
   product_name TEXT NOT NULL,
   quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 20),
