@@ -8,7 +8,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <section class="checkout-heading">
       <p class="eyebrow">STUDIO. / YOUR ORDER</p>
       <h1>Complete your pre-order.</h1>
-      <p>Enter your delivery details and continue to secure payment.</p>
+      <p>Checkout is temporarily unavailable while we move to order booking.</p>
     </section>
 
     <div class="checkout-layout">
@@ -88,10 +88,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               <textarea name="notes" rows="4" maxlength="500"></textarea>
             </label>
 
-            <div class="payment-notice">
-              <strong>Secure payment through PayFast</strong>
-              You will be redirected to PayFast to complete your payment.
-              This website does not collect or store your card details.
+            <div class="payment-notice" role="status">
+              <strong>Order booking is being updated</strong>
+              Payment processing has been disabled. Please return shortly to book your order.
             </div>
           </div>
 
@@ -125,6 +124,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 </BaseLayout>
 
 <script>
+  const BOOKING_DISABLED = true;
   const CART_KEY = "studio-cart";
   const PENDING_KEY = "studio-pending-order";
 
@@ -279,8 +279,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       renderItems(items);
       totalElement.textContent = money(total);
 
-      submitButton.disabled = false;
-      submitButton.textContent = attempt ? "Recover saved order" : "Continue to payment";
+      submitButton.disabled = BOOKING_DISABLED;
+      submitButton.textContent = BOOKING_DISABLED ? "Order booking temporarily unavailable" : attempt ? "Recover saved order" : "Continue to payment";
     } catch (error) {
       itemsContainer.textContent = error.message;
       totalElement.textContent = money(0);
@@ -307,7 +307,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     totalElement.textContent = money(order.total);
 
     const accepted = sessionStorage.getItem("studio-accepted:" + order.reference);
-    submitButton.disabled = !accepted;
+    submitButton.disabled = BOOKING_DISABLED || !accepted;
     submitButton.textContent = accepted ? "Retry payment" : "Review delivery details first";
   }
 
@@ -452,7 +452,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (submitButton.disabled) return;
+    if (BOOKING_DISABLED || submitButton.disabled) return;
     errorElement.textContent = "";
 
     submitButton.disabled = true;
