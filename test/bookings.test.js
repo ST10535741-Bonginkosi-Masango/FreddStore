@@ -8,14 +8,17 @@ registerHooks({resolve(specifier,context,next){if(specifier==="cloudflare:worker
 const {env}=await import("cloudflare:workers");
 const {POST:createBooking}=await import("../src/pages/api/bookings.js");
 const {GET:getBooking}=await import("../src/pages/api/bookings/[reference].js");
+const {POST:adminLogin}=await import("../src/pages/api/admin/login.js");
+const {GET:listBookings,PATCH:updateBooking}=await import("../src/pages/api/admin/bookings.js");
 const origin="https://freddstore.example";
 function setup(){
  const db=new DatabaseSync(":memory:");
  db.exec(readFileSync(new URL("../migrations/0006_create_booking_requests.sql",import.meta.url),"utf8"));
+ env.BOOKING_ADMIN_TOKEN="admin-secret-value-that-is-at-least-32-chars";
  env.freddstore_orders={prepare(sql){const stmt=db.prepare(sql);return{bind(...args){return{first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>({meta:stmt.run(...args)})};}};}};
  return db;
 }
-const valid={product:"freddflow",quantity:2,name:"Test Customer",email:"CUSTOMER@example.test",phone:"+27 82 123 4567",message:"Please send details."};
+const valid={product:"freddflow",quantity:2,name:"Test Customer",email:"CUSTOMER@example.test",phone:"+27 82 123 4567",message:"Please send details.",consent:true};
 const defaultKey="11111111-1111-4111-8111-111111111111";
 function post(body,headers={}){return createBooking({request:new Request(origin,{method:"POST",headers:{origin,"Content-Type":"application/json","Idempotency-Key":defaultKey,...headers},body:JSON.stringify(body)})});}
 test("valid request stores server-owned product data and issues a private guest credential",async()=>{
@@ -23,7 +26,7 @@ test("valid request stores server-owned product data and issues a private guest 
  const {reference}=await response.json();assert.match(reference,/^[0-9A-F-]{36}$/);
  const cookie=response.headers.get("set-cookie");assert.match(cookie,/^__Host-freddstore-booking=/);assert.match(cookie,/HttpOnly/);assert.match(cookie,/Secure/);
  const row=db.prepare("SELECT * FROM booking_requests WHERE id=?").get(reference);
- assert.equal(row.product_name,"FreddFlow");assert.equal(row.quantity,2);assert.equal(row.customer_email,"customer@example.test");assert.equal(row.status,"requested");
+ assert.equal(row.product_name,"FreddFlow");assert.equal(row.quantity,2);assert.equal(row.customer_email,"customer@example.test");assert.equal(row.status,"requested");assert.ok(row.consent_at);
  const token=cookie.split("=")[1].split(".")[1].split(";")[0];assert.notEqual(row.access_token_hash,token);
 });
 test("retries with the same key return one booking and reject changed details",async()=>{
@@ -51,4 +54,19 @@ test("only the same browser holding the guest credential can read its booking",a
  const result=await request(cookie);assert.equal(result.status,200);const booking=await result.json();
  assert.equal(booking.product,"FreddFlow");assert.equal(booking.quantity,2);assert.equal(booking.status,"requested");
  assert.match(booking.message,/not a completed purchase or payment/);assert.ok(!JSON.stringify(booking).includes(valid.email));
+});
+
+test("admin dashboard requires a configured secret, protects customer records and enforces status transitions",async()=>{
+ const db=setup();
+ const booking=await post(valid),{reference}=await booking.json();
+ const login=await adminLogin({request:new Request(origin,{method:"POST",headers:{origin,"Content-Type":"application/json"},body:JSON.stringify({token:env.BOOKING_ADMIN_TOKEN})})});
+ assert.equal(login.status,200);const adminCookie=login.headers.get("set-cookie").split(";")[0];
+ assert.match(login.headers.get("set-cookie"),/HttpOnly/);assert.match(login.headers.get("set-cookie"),/SameSite=Strict/);
+ const denied=await listBookings({request:new Request(origin)});assert.equal(denied.status,401);
+ const listed=await listBookings({request:new Request(origin,{headers:{cookie:adminCookie}})});
+ assert.equal(listed.status,200);const data=await listed.json();assert.equal(data.bookings.length,1);assert.equal(data.bookings[0].customer_email,valid.email.toLowerCase());
+ const update=await updateBooking({request:new Request(origin,{method:"PATCH",headers:{origin,cookie:adminCookie,"Content-Type":"application/json"},body:JSON.stringify({reference,status:"reviewing"})})});
+ assert.equal(update.status,200);assert.equal((await update.json()).status,"reviewing");
+ const invalid=await updateBooking({request:new Request(origin,{method:"PATCH",headers:{origin,cookie:adminCookie,"Content-Type":"application/json"},body:JSON.stringify({reference,status:"requested"})})});
+ assert.equal(invalid.status,409);assert.equal(db.prepare("SELECT status FROM booking_requests WHERE id=?").get(reference).status,"reviewing");
 });
