@@ -111,3 +111,16 @@ p { line-height: 1.75; }
 .booking-summary dt { color: var(--muted); }
 .booking-summary dd { margin: 0; font-weight: 700; text-align: right; }
 .booking-confirmation .button { margin-top: 20px; }
+
+.booking-consent { display: flex; align-items: flex-start; gap: 10px; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.booking-consent input { width: auto; margin-top: 3px; flex: 0 0 auto; }
+.booking-consent a { color: #456b32; text-decoration: underline; }
+.admin-page { max-width: 900px; margin: 70px auto 100px; }
+.admin-page h1 { margin: 18px 0; }
+.admin-toolbar { display: flex; align-items: center; gap: 12px; margin: 30px 0 20px; }
+.admin-toolbar select, .admin-actions select { padding: 10px; border: 1px solid var(--line); background: white; }
+.admin-booking { margin: 14px 0; padding: 22px; border: 1px solid var(--line); background: white; overflow-wrap: anywhere; }
+.admin-booking h2 { margin: 0 0 8px; font-size: 1.25rem; }
+.admin-booking p { margin: 8px 0; color: var(--muted); font-size: .88rem; }
+.admin-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.admin-page [hidden] { display: none !important; }
