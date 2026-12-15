@@ -14,6 +14,10 @@
   "observability": {
     "enabled": true
   },
+  "vars": {
+    "PAYFAST_MODE": "sandbox",
+    "PAYFAST_SITE_URL": "https://freddstore.invalid"
+  },
   "kv_namespaces": [
     {
       "binding": "SESSION",
