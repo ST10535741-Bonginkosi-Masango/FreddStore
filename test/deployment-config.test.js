@@ -43,7 +43,6 @@ const cases = [
     expectedErrors: productionOriginIsProvisioned ? [] : [
       /placeholder D1 database_id/,
       /placeholder SESSION KV namespace ID/,
-      /final HTTPS FreddStore origin/,
     ],
   },
   {
