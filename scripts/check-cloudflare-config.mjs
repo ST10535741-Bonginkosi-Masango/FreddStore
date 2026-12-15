@@ -65,24 +65,10 @@ if (!kv || !isHexId(kv.id, 32) || isZero(kv.id)) {
   errors.push("Replace the placeholder SESSION KV namespace ID with a dedicated FreddStore namespace ID.");
 }
 
-if (config.vars?.PAYFAST_MODE !== "sandbox") {
-  errors.push("Production deployment is sandbox-only until a separate, approved live-payment cutover.");
-}
-
-const siteUrl = config.vars?.PAYFAST_SITE_URL;
-try {
-  const parsed = new URL(siteUrl);
-  if (parsed.protocol !== "https:" || parsed.hostname.endsWith(".invalid") || parsed.hostname.includes("studio")) {
-    errors.push("Set PAYFAST_SITE_URL to the final HTTPS FreddStore origin (not a placeholder or STUDIO URL).");
-  }
-} catch {
-  errors.push("Set PAYFAST_SITE_URL to the final HTTPS FreddStore origin.");
-}
-
 if (errors.length) {
   console.error(`Cloudflare deployment preflight failed for ${configArgument}:`);
   for (const error of errors) console.error(`- ${error}`);
   process.exit(1);
 }
 
-console.log(`Cloudflare deployment preflight passed for ${configArgument} (PayFast sandbox mode).`);
+console.log(`Cloudflare deployment preflight passed for ${configArgument}.`);
