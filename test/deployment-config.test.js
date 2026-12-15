@@ -21,8 +21,7 @@ const productionOriginIsProvisioned =
   /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(productionD1?.database_id ?? "") &&
   !/^0+$/.test((productionD1?.database_id ?? "").replaceAll("-", "")) &&
   /^[a-f0-9]{32}$/i.test(productionKv?.id ?? "") &&
-  !/^0+$/.test(productionKv?.id ?? "") &&
-  true;
+  !/^0+$/.test(productionKv?.id ?? "");
 
 const cases = [
   {
