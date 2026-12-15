@@ -9,6 +9,7 @@ CREATE TABLE booking_requests (
   customer_email TEXT NOT NULL,
   customer_phone TEXT NOT NULL,
   customer_message TEXT NOT NULL DEFAULT '',
+  consent_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   status TEXT NOT NULL DEFAULT 'requested'
     CHECK (status IN ('requested', 'reviewing', 'accepted', 'declined', 'fulfilled', 'cancelled')),
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
