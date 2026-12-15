@@ -26,8 +26,10 @@ const {product}=Astro.props;
  </div>
  <script>
   const form=document.querySelector("#booking-form"),submit=document.querySelector("#booking-submit"),error=document.querySelector("#booking-error");
+  const submissionStorageKey="freddstore-booking-"+form.querySelector('[name="product"]').value;
   form.addEventListener("submit",async event=>{event.preventDefault();error.hidden=true;submit.disabled=true;submit.textContent="Submitting…";const values=Object.fromEntries(new FormData(form).entries());values.quantity=Number(values.quantity);
-   try{const response=await fetch("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(values)});const result=await response.json();if(!response.ok)throw new Error(result.error||"We could not submit your request.");window.location.assign(`/booking-confirmation/?reference=${encodeURIComponent(result.reference)}`);}
+   try{let submissionKey=sessionStorage.getItem(submissionStorageKey);if(!submissionKey){submissionKey=crypto.randomUUID();sessionStorage.setItem(submissionStorageKey,submissionKey);}
+    const response=await fetch("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":submissionKey},credentials:"same-origin",body:JSON.stringify(values)});const result=await response.json();if(!response.ok)throw new Error(result.error||"We could not submit your request.");sessionStorage.removeItem(submissionStorageKey);window.location.assign(`/booking-confirmation/?reference=${encodeURIComponent(result.reference)}`);}
    catch(cause){error.hidden=false;error.textContent=cause.message;submit.disabled=false;submit.textContent="Submit order request ↗";}
   });
  </script>
