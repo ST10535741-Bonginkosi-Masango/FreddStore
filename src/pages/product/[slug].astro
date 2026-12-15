@@ -18,6 +18,7 @@ const {product}=Astro.props;
      <label for="booking-quantity">Quantity</label><input id="booking-quantity" name="quantity" type="number" min="1" max="20" value="1" required/>
      <label for="booking-message">Anything we should know? <span>(optional)</span></label><textarea id="booking-message" name="message" maxlength="500" rows="4"></textarea>
      <div class="booking-honeypot" aria-hidden="true"><label for="booking-website">Leave this field empty</label><input id="booking-website" name="website" tabindex="-1" autocomplete="off"/></div>
+     <label class="booking-consent"><input type="checkbox" name="consent" value="yes" required /> I agree that FreddStore may use my contact details to respond to this order request. See the <a href="/privacy/">privacy notice</a>.</label>
      <p class="booking-disclaimer">Submitting this form sends an order request only. It does not charge you, confirm a purchase, or lock in a price. We will contact you to discuss availability and pricing.</p>
      <p id="booking-error" class="booking-error" role="alert" hidden></p><button class="button" type="submit" id="booking-submit">Submit order request ↗</button>
     </form>
@@ -27,7 +28,7 @@ const {product}=Astro.props;
  <script>
   const form=document.querySelector("#booking-form"),submit=document.querySelector("#booking-submit"),error=document.querySelector("#booking-error");
   const submissionStorageKey="freddstore-booking-"+form.querySelector('[name="product"]').value;
-  form.addEventListener("submit",async event=>{event.preventDefault();error.hidden=true;submit.disabled=true;submit.textContent="Submitting…";const values=Object.fromEntries(new FormData(form).entries());values.quantity=Number(values.quantity);
+  form.addEventListener("submit",async event=>{event.preventDefault();error.hidden=true;submit.disabled=true;submit.textContent="Submitting…";const values=Object.fromEntries(new FormData(form).entries());values.quantity=Number(values.quantity);values.consent=values.consent==="yes";
    try{let submissionKey=sessionStorage.getItem(submissionStorageKey);if(!submissionKey){submissionKey=crypto.randomUUID();sessionStorage.setItem(submissionStorageKey,submissionKey);}
     const response=await fetch("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":submissionKey},credentials:"same-origin",body:JSON.stringify(values)});const result=await response.json();if(!response.ok)throw new Error(result.error||"We could not submit your request.");sessionStorage.removeItem(submissionStorageKey);window.location.assign(`/booking-confirmation/?reference=${encodeURIComponent(result.reference)}`);}
    catch(cause){error.hidden=false;error.textContent=cause.message;submit.disabled=false;submit.textContent="Submit order request ↗";}
