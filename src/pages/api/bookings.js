@@ -18,6 +18,7 @@ function json(data, status = 200, headers = {}) {
 function validate(body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return { error: "Invalid booking details." };
   if (typeof body.website === "string" && body.website.trim()) return { error: "We could not accept this request." };
+  if (body.consent !== true) return { error: "Please confirm that FreddStore may use these details to respond to your request." };
   const product = catalogue.get(typeof body.product === "string" ? body.product.trim() : "");
   if (!product) return { error: "Please choose an available FreddStore product." };
   const quantity = Number(body.quantity);
@@ -88,8 +89,8 @@ export async function POST({ request }) {
       await database.prepare(`
         INSERT INTO booking_requests (
           id, access_token_hash, submission_key, product_slug, product_name, quantity,
-          customer_name, customer_email, customer_phone, customer_message
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          customer_name, customer_email, customer_phone, customer_message, consent_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
       `).bind(reference, tokenHash, submissionKey, product.slug, product.name, quantity,
         customer.name, customer.email, customer.phone, customer.message).run();
     } catch (error) {
