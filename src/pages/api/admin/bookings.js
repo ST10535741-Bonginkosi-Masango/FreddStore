@@ -28,6 +28,7 @@ export async function GET({request}){
  return json({bookings:result.results||[],offset,nextOffset:(result.results||[]).length===50?offset+50:null});
 }
 export async function PATCH({request}){
+ if(request.headers.get("origin")!==new URL(request.url).origin)return json({error:"Request could not be verified."},403);
  const secret=String(env.BOOKING_ADMIN_TOKEN||"");
  if(!authorized(request,secret))return json({error:"Admin authentication required."},401);
  if(request.headers.get("origin")!==new URL(request.url).origin)return json({error:"Request could not be verified."},403);
