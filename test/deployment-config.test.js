@@ -17,16 +17,12 @@ const productionD1 = productionConfig.d1_databases?.find(
 const productionKv = productionConfig.kv_namespaces?.find(
   (item) => item.binding === "SESSION",
 );
-const productionUrl = productionConfig.vars?.PAYFAST_SITE_URL;
 const productionOriginIsProvisioned =
   /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(productionD1?.database_id ?? "") &&
   !/^0+$/.test((productionD1?.database_id ?? "").replaceAll("-", "")) &&
   /^[a-f0-9]{32}$/i.test(productionKv?.id ?? "") &&
   !/^0+$/.test(productionKv?.id ?? "") &&
-  productionConfig.vars?.PAYFAST_MODE === "sandbox" &&
-  typeof productionUrl === "string" &&
-  productionUrl.startsWith("https://") &&
-  !new URL(productionUrl).hostname.endsWith(".invalid");
+  productionConfig.name === "freddstore";
 
 const cases = [
   {
@@ -36,7 +32,6 @@ const cases = [
     expectedErrors: [
       /placeholder D1 database_id/,
       /placeholder SESSION KV namespace ID/,
-      /final HTTPS FreddStore origin/,
     ],
   },
   {
@@ -48,7 +43,6 @@ const cases = [
     expectedErrors: productionOriginIsProvisioned ? [] : [
       /placeholder D1 database_id/,
       /placeholder SESSION KV namespace ID/,
-      /final HTTPS FreddStore origin/,
     ],
   },
   {

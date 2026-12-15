@@ -3,25 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { products } from "../lib/marketplace.js";
 ---
 <BaseLayout title="Products | FreddStore" description="Explore practical digital products from FreddStore.">
-  <div class="container">
-    <header class="page-intro">
-      <span class="eyebrow">The FreddStore collection</span>
-      <h1>Find the tool for your next move.</h1>
-      <p>Original digital products designed to help people organise work, use AI more effectively and launch ideas with a practical plan.</p>
-    </header>
-    <section class="product-grid" aria-label="FreddStore products">
-      {products.map((product) => (
-        <a class="product-card" href={`/product/${product.slug}/`}>
-          <div class="product-number"><span>{product.category}</span><span>{product.number}</span></div>
-          <h3>{product.name}</h3>
-          <p>{product.summary}</p>
-          <span class="status-pill">{product.status}</span>
-          <span class="card-link">View product details ↗</span>
-        </a>
-      ))}
-    </section>
-    <div class="empty-state" style="margin: 35px 0 90px">
-      The first products are being prepared. Product previews, final pricing and secure digital delivery will be enabled after the product release checks are complete.
-    </div>
-  </div>
+ <div class="container"><header class="page-intro"><span class="eyebrow">The FreddStore collection</span><h1>Find the tool for your next move.</h1><p>Original digital products designed to help people organise work, use AI more effectively and launch ideas with a practical plan.</p></header>
+  <section class="product-grid" aria-label="FreddStore products">{products.map(product=><a class="product-card" href={`/product/${product.slug}/`}><div class="product-number"><span>{product.category}</span><span>{product.number}</span></div><h3>{product.name}</h3><p>{product.summary}</p><span class="status-pill">Order requests open</span><span class="card-link">View product and request ↗</span></a>)}</section>
+  <div class="empty-state" style="margin:35px 0 90px">You can submit an order request now. We will review availability and confirm final contents and pricing with you before any purchase is agreed. No payment is taken on this website.</div>
+ </div>
 </BaseLayout>
