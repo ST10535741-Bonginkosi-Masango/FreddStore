@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Booking management | FreddStore" description="Private FreddStore order request management.">
+ <div class="container"><section class="admin-page">
+  <span class="eyebrow">Private workspace</span><h1>Booking requests.</h1>
+  <p>Admin access requires the Worker secret <code>BOOKING_ADMIN_TOKEN</code>. The secret is never stored in the browser after login.</p>
+  <form id="admin-login" class="booking-form"><label for="admin-token">Admin token</label><input id="admin-token" type="password" autocomplete="current-password" required/><button class="button" type="submit">Sign in</button></form>
+  <p id="admin-message" role="alert" hidden></p>
+  <section id="admin-results" hidden><div class="admin-toolbar"><label for="admin-status">Filter</label><select id="admin-status"><option value="all">All requests</option><option value="requested">Requested</option><option value="reviewing">Reviewing</option><option value="accepted">Accepted</option><option value="declined">Declined</option><option value="fulfilled">Fulfilled</option><option value="cancelled">Cancelled</option></select><button class="button-secondary" id="admin-refresh" type="button">Refresh</button></div><div id="admin-list"></div><button class="button-secondary" id="admin-more" type="button" hidden>Load more</button></section>
+ </section></div>
+ <script>
+  const login=document.querySelector("#admin-login"),message=document.querySelector("#admin-message"),results=document.querySelector("#admin-results"),list=document.querySelector("#admin-list"),filter=document.querySelector("#admin-status"),more=document.querySelector("#admin-more");
+  let offset=0;
+  function showMessage(value){message.hidden=false;message.textContent=value;}
+  async function load(reset=true){if(reset){offset=0;list.replaceChildren();}const query=new URLSearchParams({offset:String(offset),status:filter.value});const response=await fetch("/api/admin/bookings?"+query,{credentials:"same-origin"});const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not load bookings.");
+   for(const booking of data.bookings){const article=document.createElement("article");article.className="admin-booking";const heading=document.createElement("h2");heading.textContent=booking.product_name+" × "+booking.quantity;const ref=document.createElement("p");ref.textContent=booking.id;const details=document.createElement("p");details.textContent=booking.customer_name+" · "+booking.customer_email+" · "+booking.customer_phone;const note=document.createElement("p");note.textContent=booking.customer_message||"No additional message.";const status=document.createElement("strong");status.textContent="Status: "+booking.status;const actions=document.createElement("div");actions.className="admin-actions";const select=document.createElement("select");for(const value of ["requested","reviewing","accepted","declined","fulfilled","cancelled"]){const option=document.createElement("option");option.value=value;option.textContent=value;option.selected=value===booking.status;select.append(option);}const update=document.createElement("button");update.className="button-secondary";update.type="button";update.textContent="Update status";update.addEventListener("click",async()=>{update.disabled=true;try{const result=await fetch("/api/admin/bookings",{method:"PATCH",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference:booking.id,status:select.value})});const payload=await result.json();if(!result.ok)throw new Error(payload.error);await load();}catch(error){showMessage(error.message);}finally{update.disabled=false;}});actions.append(select,update);article.append(heading,ref,details,note,status,actions);list.append(article);}
+   more.hidden=data.nextOffset===null;offset=data.nextOffset??offset;
+  }
+  login.addEventListener("submit",async event=>{event.preventDefault();message.hidden=true;const token=document.querySelector("#admin-token").value;try{const response=await fetch("/api/admin/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})});const data=await response.json();if(!response.ok)throw new Error(data.error);document.querySelector("#admin-token").value="";login.hidden=true;results.hidden=false;await load();}catch(error){showMessage(error.message);}});
+  filter.addEventListener("change",()=>load());document.querySelector("#admin-refresh").addEventListener("click",()=>load());more.addEventListener("click",async()=>{try{await load(false);}catch(error){showMessage(error.message);}});
+  if(document.cookie.includes("__Host-freddstore-admin=")){results.hidden=false;login.hidden=true;load().catch(error=>showMessage(error.message));}
+ </script>
+</BaseLayout>
