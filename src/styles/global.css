@@ -91,3 +91,23 @@ p { line-height: 1.75; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Order-request form and private booking receipt */
+.booking-form { display: grid; gap: 11px; max-width: 620px; margin-top: 30px; }
+.booking-form label { margin-top: 8px; font-size: .82rem; font-weight: 700; }
+.booking-form label span { color: var(--muted); font-weight: 400; }
+.booking-form input, .booking-form textarea { width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 0; background: white; color: var(--ink); }
+.booking-form input:focus, .booking-form textarea:focus { outline: 2px solid #789b60; outline-offset: 1px; }
+.booking-disclaimer { padding: 14px; background: var(--panel); color: var(--muted); font-size: .82rem; }
+.booking-error { color: #a22b25; font-size: .88rem; }
+.booking-form button:disabled { cursor: wait; opacity: .65; }
+.booking-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.booking-confirmation { max-width: 760px; margin: 70px auto 100px; }
+.booking-confirmation h1 { margin: 18px 0; font-size: clamp(2.7rem, 6vw, 4.8rem); }
+.booking-reference { display: grid; gap: 8px; margin: 30px 0; padding: 22px; background: var(--panel); overflow-wrap: anywhere; }
+.booking-reference strong { font-family: Manrope, sans-serif; font-size: 1.1rem; }
+.booking-summary { margin: 25px 0; border-top: 1px solid var(--line); }
+.booking-summary div { display: flex; justify-content: space-between; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.booking-summary dt { color: var(--muted); }
+.booking-summary dd { margin: 0; font-weight: 700; text-align: right; }
+.booking-confirmation .button { margin-top: 20px; }
