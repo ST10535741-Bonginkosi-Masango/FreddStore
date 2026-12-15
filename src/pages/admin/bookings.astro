@@ -19,6 +19,5 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
   login.addEventListener("submit",async event=>{event.preventDefault();message.hidden=true;const token=document.querySelector("#admin-token").value;try{const response=await fetch("/api/admin/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})});const data=await response.json();if(!response.ok)throw new Error(data.error);document.querySelector("#admin-token").value="";login.hidden=true;results.hidden=false;await load();}catch(error){showMessage(error.message);}});
   filter.addEventListener("change",()=>load());document.querySelector("#admin-refresh").addEventListener("click",()=>load());more.addEventListener("click",async()=>{try{await load(false);}catch(error){showMessage(error.message);}});
-  if(document.cookie.includes("__Host-freddstore-admin=")){results.hidden=false;login.hidden=true;load().catch(error=>showMessage(error.message));}
  </script>
 </BaseLayout>
