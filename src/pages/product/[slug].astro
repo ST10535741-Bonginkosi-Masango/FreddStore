@@ -1,38 +1,34 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { products } from "../../lib/marketplace.js";
-
-export function getStaticPaths() {
-  return products.map((product) => ({
-    params: { slug: product.slug },
-    props: { product },
-  }));
-}
-const { product } = Astro.props;
+export function getStaticPaths(){return products.map(product=>({params:{slug:product.slug},props:{product}}));}
+const {product}=Astro.props;
 ---
 <BaseLayout title={`${product.name} | FreddStore`} description={product.summary}>
-  <div class="container">
-    <header class="page-intro">
-      <a class="header-link" href="/shop/">← All products</a>
-      <p class="eyebrow" style="margin-top: 35px">{product.category} · Product {product.number}</p>
-      <h1>{product.name}</h1>
-      <p>{product.description}</p>
-      <span class="status-pill">{product.status}</span>
-    </header>
-    <section class="product-detail">
-      <aside class="product-detail-aside">
-        <span class="eyebrow">Release status</span>
-        <h2>In preparation</h2>
-        <p>We are completing the product contents, quality checks, pricing and delivery setup.</p>
-        <span class="status-pill">Purchases not yet enabled</span>
-      </aside>
-      <div>
-        <span class="eyebrow">What's included</span>
-        <h2>Designed to help you take action.</h2>
-        <ul>{product.includes.map((item) => <li>{item}</li>)}</ul>
-        <p>Final previews, exact contents, pricing and delivery information will be published before this product opens for purchase.</p>
-        <a class="button" href="/shop/">Back to products ↗</a>
-      </div>
-    </section>
-  </div>
+ <div class="container">
+  <header class="page-intro"><a class="header-link" href="/shop/">← All products</a><p class="eyebrow" style="margin-top:35px">{product.category} · Product {product.number}</p><h1>{product.name}</h1><p>{product.description}</p><span class="status-pill">Order requests open</span></header>
+  <section class="product-detail">
+   <aside class="product-detail-aside"><span class="eyebrow">How it works</span><h2>Request an order.</h2><p>Send your details and we will review availability, final contents and pricing with you before anything is confirmed.</p><span class="status-pill">No payment is taken on this website</span></aside>
+   <div><span class="eyebrow">What's planned</span><h2>Designed to help you take action.</h2><ul>{product.includes.map(item=><li>{item}</li>)}</ul><p>{product.description}</p>
+    <form id="booking-form" class="booking-form">
+     <input type="hidden" name="product" value={product.slug}/>
+     <label for="booking-name">Full name</label><input id="booking-name" name="name" autocomplete="name" maxlength="100" required/>
+     <label for="booking-email">Email address</label><input id="booking-email" name="email" type="email" autocomplete="email" maxlength="254" required/>
+     <label for="booking-phone">Phone number</label><input id="booking-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required/>
+     <label for="booking-quantity">Quantity</label><input id="booking-quantity" name="quantity" type="number" min="1" max="20" value="1" required/>
+     <label for="booking-message">Anything we should know? <span>(optional)</span></label><textarea id="booking-message" name="message" maxlength="500" rows="4"></textarea>
+     <div class="booking-honeypot" aria-hidden="true"><label for="booking-website">Leave this field empty</label><input id="booking-website" name="website" tabindex="-1" autocomplete="off"/></div>
+     <p class="booking-disclaimer">Submitting this form sends an order request only. It does not charge you, confirm a purchase, or lock in a price. We will contact you to discuss availability and pricing.</p>
+     <p id="booking-error" class="booking-error" role="alert" hidden></p><button class="button" type="submit" id="booking-submit">Submit order request ↗</button>
+    </form>
+   </div>
+  </section>
+ </div>
+ <script>
+  const form=document.querySelector("#booking-form"),submit=document.querySelector("#booking-submit"),error=document.querySelector("#booking-error");
+  form.addEventListener("submit",async event=>{event.preventDefault();error.hidden=true;submit.disabled=true;submit.textContent="Submitting…";const values=Object.fromEntries(new FormData(form).entries());values.quantity=Number(values.quantity);
+   try{const response=await fetch("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(values)});const result=await response.json();if(!response.ok)throw new Error(result.error||"We could not submit your request.");window.location.assign(`/booking-confirmation/?reference=${encodeURIComponent(result.reference)}`);}
+   catch(cause){error.hidden=false;error.textContent=cause.message;submit.disabled=false;submit.textContent="Submit order request ↗";}
+  });
+ </script>
 </BaseLayout>
