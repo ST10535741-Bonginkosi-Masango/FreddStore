@@ -14,7 +14,7 @@ The storefront accepts order requests for the three products. Customers submit t
 
 An order request is **not** a completed purchase, accepted order, price quote or payment. No payment is collected by the website. FreddStore must contact the customer to confirm availability, final product contents and pricing before accepting an order. The confirmation page is protected by a random guest credential in a Secure, HttpOnly cookie; the reference alone does not expose customer details.
 
-This version does not send automatic email notifications or include an admin dashboard. Requests must be reviewed through the D1 database until a separately secured order-management workflow is implemented.
+This version does not send automatic email notifications. The operator reviews requests at `/admin/bookings/`; configure a strong secret of at least 32 characters before launch. Set it with `npx wrangler secret put BOOKING_ADMIN_TOKEN --config wrangler.production.jsonc`. The dashboard is unavailable until that Worker secret is configured.
 
 ## Development
 
