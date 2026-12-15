@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Booking request | FreddStore" description="Your FreddStore order request reference and status.">
+  <div class="container">
+    <section class="booking-confirmation" aria-live="polite">
+      <span class="eyebrow">FreddStore · Request received</span>
+      <h1>Your request is in.</h1>
+      <p id="booking-loading">Retrieving your booking details…</p>
+      <div id="booking-details" hidden>
+        <div class="booking-reference">
+          <span class="eyebrow">Your reference</span>
+          <strong id="booking-reference"></strong>
+        </div>
+        <dl class="booking-summary">
+          <div><dt>Product</dt><dd id="booking-product"></dd></div>
+          <div><dt>Quantity</dt><dd id="booking-quantity"></dd></div>
+          <div><dt>Status</dt><dd><span class="status-pill" id="booking-status"></span></dd></div>
+        </dl>
+        <p id="booking-message"></p>
+      </div>
+      <p id="booking-error" role="alert" hidden></p>
+      <a class="button" href="/shop/">Back to FreddStore <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+  <script>
+    const loading = document.querySelector("#booking-loading");
+    const details = document.querySelector("#booking-details");
+    const error = document.querySelector("#booking-error");
+    const reference = new URLSearchParams(window.location.search).get("reference");
+    if (!reference || !/^[0-9A-F-]{36}$/.test(reference)) {
+      loading.hidden = true;
+      error.hidden = false;
+      error.textContent = "We could not verify this booking link. Use the same browser where you submitted your request.";
+    } else {
+      fetch(`/api/bookings/${encodeURIComponent(reference)}`, { credentials: "same-origin" })
+        .then(async (response) => {
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || "Booking details are unavailable.");
+          return data;
+        })
+        .then((booking) => {
+          document.querySelector("#booking-reference").textContent = booking.reference;
+          document.querySelector("#booking-product").textContent = booking.product;
+          document.querySelector("#booking-quantity").textContent = String(booking.quantity);
+          document.querySelector("#booking-status").textContent = booking.status;
+          document.querySelector("#booking-message").textContent = booking.message;
+          loading.hidden = true;
+          details.hidden = false;
+        })
+        .catch((cause) => {
+          loading.hidden = true;
+          error.hidden = false;
+          error.textContent = cause.message;
+        });
+    }
+  </script>
+</BaseLayout>
