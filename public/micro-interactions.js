@@ -119,18 +119,18 @@
 
   // Favourite hearts squash and spring back; saved choices persist on this device.
   let favourites = [];
-  try { favourites = JSON.parse(localStorage.getItem("freddstore:favourites") || "[]"); } catch (_) { favourites = []; }
+  try { const stored = JSON.parse(localStorage.getItem("freddstore:favourites") || "[]"); favourites = Array.isArray(stored) ? stored : []; } catch (_) { favourites = []; }
   document.querySelectorAll("[data-favorite]").forEach(button => {
     const slug = button.dataset.favorite;
     const saved = favourites.includes(slug);
     button.setAttribute("aria-pressed", String(saved));
-    button.setAttribute("aria-label", (saved ? "Remove " : "Save ") + slug);
+    button.setAttribute("aria-label", (saved ? "Remove " : "Save ") + (button.dataset.favoriteLabel || slug));
     button.addEventListener("click", () => {
       const isSaved = button.getAttribute("aria-pressed") === "true";
       favourites = isSaved ? favourites.filter(item => item !== slug) : [...favourites, slug];
       try { localStorage.setItem("freddstore:favourites", JSON.stringify(favourites)); } catch (_) {}
       button.setAttribute("aria-pressed", String(!isSaved));
-      button.setAttribute("aria-label", (isSaved ? "Save " : "Remove ") + slug);
+      button.setAttribute("aria-label", (isSaved ? "Save " : "Remove ") + (button.dataset.favoriteLabel || slug));
     });
   });
 
