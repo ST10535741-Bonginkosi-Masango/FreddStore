@@ -6,7 +6,7 @@ const {product}=Astro.props;
 ---
 <BaseLayout title={`${product.name} | FreddStore`} description={product.summary}>
  <div class="container">
-  <header class="page-intro"><a class="header-link" href="/shop/">← All products</a><p class="eyebrow" style="margin-top:35px">{product.category} · Product {product.number}</p><h1>{product.name}</h1><p>{product.description}</p><span class="status-pill">Order requests open</span></header>
+  <header class="page-intro"><a class="header-link magnetic" href="/shop/">← All products</a><p class="eyebrow" style="margin-top:35px">{product.category} · Product {product.number}</p><h1>{product.name}</h1><p>{product.description}</p><span class="status-pill">Order requests open</span></header>
   <section class="product-detail">
    <aside class="product-detail-aside"><span class="eyebrow">How it works</span><h2>Request an order.</h2><p>Send your details and we will review availability, final contents and pricing with you before anything is confirmed.</p><span class="status-pill">No payment is taken on this website</span></aside>
    <div><span class="eyebrow">What's planned</span><h2>Designed to help you take action.</h2><ul>{product.includes.map(item=><li>{item}</li>)}</ul><p>{product.description}</p>
@@ -20,18 +20,30 @@ const {product}=Astro.props;
      <div class="booking-honeypot" aria-hidden="true"><label for="booking-website">Leave this field empty</label><input id="booking-website" name="website" tabindex="-1" autocomplete="off"/></div>
      <label class="booking-consent"><input type="checkbox" name="consent" value="yes" required /> I agree that FreddStore may use my contact details to respond to this order request. See the <a href="/privacy/">privacy notice</a>.</label>
      <p class="booking-disclaimer">Submitting this form sends an order request only. It does not charge you, confirm a purchase, or lock in a price. We will contact you to discuss availability and pricing.</p>
-     <p id="booking-error" class="booking-error" role="alert" hidden></p><button class="button" type="submit" id="booking-submit">Submit order request ↗</button>
+     <p id="booking-error" class="booking-error" role="alert" hidden></p>
+     <button class="button hold-confirm" type="button" id="booking-submit" data-hold-confirm aria-describedby="hold-hint"><span data-hold-label>Hold to send request</span><span aria-hidden="true">↗</span></button>
+     <span id="hold-hint" class="booking-disclaimer">Press and hold briefly to confirm. Keyboard users can activate with Enter or Space.</span>
     </form>
+    <div id="booking-handoff" class="booking-handoff" role="status" aria-live="polite" hidden>
+      <div class="handoff-heading"><span class="handoff-spinner" aria-hidden="true"></span><span>Securing your request…</span></div>
+      <span class="skeleton-line"></span><span class="skeleton-line"></span><span class="skeleton-line"></span>
+      <small>Keep this page open while we safely submit your details.</small>
+    </div>
    </div>
   </section>
  </div>
  <script>
-  const form=document.querySelector("#booking-form"),submit=document.querySelector("#booking-submit"),error=document.querySelector("#booking-error");
+  const form=document.querySelector("#booking-form"),submit=document.querySelector("#booking-submit"),error=document.querySelector("#booking-error"),handoff=document.querySelector("#booking-handoff"),holdLabel=submit.querySelector("[data-hold-label]");
   const submissionStorageKey="freddstore-booking-"+form.querySelector('[name="product"]').value;
-  form.addEventListener("submit",async event=>{event.preventDefault();error.hidden=true;submit.disabled=true;submit.textContent="Submitting…";const values=Object.fromEntries(new FormData(form).entries());values.quantity=Number(values.quantity);values.consent=values.consent==="yes";
+  let holdTimer=null,holdStarted=0;
+  function resetHold(){if(holdTimer){clearTimeout(holdTimer);holdTimer=null;}submit.style.setProperty("--hold-progress","0%");submit.classList.remove("is-holding");}
+  submit.addEventListener("pointerdown",event=>{if(submit.disabled||event.button!==0)return;event.preventDefault();holdStarted=Date.now();submit.classList.add("is-holding");submit.style.setProperty("--hold-progress","100%");holdLabel.textContent="Keep holding…";holdTimer=setTimeout(()=>{holdTimer=null;submit.style.setProperty("--hold-progress","100%");form.requestSubmit();},700);});
+  ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach(type=>submit.addEventListener(type,()=>{if(holdTimer){resetHold();holdLabel.textContent="Hold to send request";}}));
+  submit.addEventListener("click",event=>{if(event.detail===0&&!submit.disabled){resetHold();form.requestSubmit();}});
+  form.addEventListener("submit",async event=>{event.preventDefault();error.hidden=true;submit.disabled=true;holdLabel.textContent="Sending securely…";form.hidden=true;handoff.hidden=false;const values=Object.fromEntries(new FormData(form).entries());values.quantity=Number(values.quantity);values.consent=values.consent==="yes";
    try{let submissionKey=sessionStorage.getItem(submissionStorageKey);if(!submissionKey){submissionKey=crypto.randomUUID();sessionStorage.setItem(submissionStorageKey,submissionKey);}
-    const response=await fetch("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":submissionKey},credentials:"same-origin",body:JSON.stringify(values)});const result=await response.json();if(!response.ok)throw new Error(result.error||"We could not submit your request.");sessionStorage.removeItem(submissionStorageKey);window.location.assign(`/booking-confirmation/?reference=${encodeURIComponent(result.reference)}`);}
-   catch(cause){error.hidden=false;error.textContent=cause.message;submit.disabled=false;submit.textContent="Submit order request ↗";}
+    const response=await fetch("/api/bookings",{method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":submissionKey},credentials:"same-origin",body:JSON.stringify(values)});const result=await response.json();if(!response.ok)throw new Error(result.error||"We could not submit your request.");sessionStorage.removeItem(submissionStorageKey);window.location.assign("/booking-confirmation/?reference="+encodeURIComponent(result.reference));}
+   catch(cause){handoff.hidden=true;form.hidden=false;error.hidden=false;error.textContent=cause.message;submit.disabled=false;holdLabel.textContent="Hold to send request";resetHold();}
   });
  </script>
 </BaseLayout>
