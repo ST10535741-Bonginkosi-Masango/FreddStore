@@ -10,8 +10,8 @@ import { products } from "../lib/marketplace.js";
         <h1>Make good work <span>happen.</span></h1>
         <p class="hero-copy">FreddStore brings together practical digital products that help you work, study, create and build with more clarity.</p>
         <div class="hero-actions">
-          <a class="button" href="/shop/">Explore the products <span aria-hidden="true">↗</span></a>
-          <a class="button-secondary" href="/about/">Why FreddStore</a>
+          <a class="button magnetic" href="/shop/">Explore the products <span aria-hidden="true">↗</span></a>
+          <a class="button-secondary magnetic" href="/about/">Why FreddStore</a>
         </div>
       </div>
       <div class="hero-panel" aria-label="FreddStore product categories">
@@ -29,16 +29,19 @@ import { products } from "../lib/marketplace.js";
     <div class="container">
       <div class="section-heading">
         <div><span class="eyebrow">The first collection</span><h2>Tools with a job to do.</h2></div>
-        <a class="header-link" href="/shop/">View all products ↗</a>
+        <a class="header-link magnetic" href="/shop/">View all products ↗</a>
       </div>
       <div class="product-grid">
         {products.map((product) => (
-          <a class="product-card" href={`/product/${product.slug}/`}>
+          <article class="product-card" data-tilt data-product-card data-search-text={product.name + " " + product.summary}>
             <div class="product-number"><span>{product.category}</span><span>{product.number}</span></div>
+            <button class="favorite-button" type="button" data-favorite={product.slug} aria-label={"Save " + product.name} aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
+            </button>
             <h3>{product.name}</h3>
             <p>{product.summary}</p>
-            <span class="card-link">Explore product ↗</span>
-          </a>
+            <a class="card-link" href={`/product/${product.slug}/`}>Explore product ↗</a>
+          </article>
         ))}
       </div>
     </div>
@@ -46,7 +49,7 @@ import { products } from "../lib/marketplace.js";
   <section class="statement">
     <div class="container statement-inner">
       <div><span class="eyebrow">Built for momentum</span><h2>Less guesswork. More progress.</h2></div>
-      <a class="button" href="/shop/">Find your next tool ↗</a>
+      <a class="button magnetic" href="/shop/">Find your next tool ↗</a>
     </div>
   </section>
 </BaseLayout>
