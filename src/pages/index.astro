@@ -35,7 +35,7 @@ import { products } from "../lib/marketplace.js";
         {products.map((product) => (
           <article class="product-card" data-tilt data-product-card data-search-text={product.name + " " + product.summary}>
             <div class="product-number"><span>{product.category}</span><span>{product.number}</span></div>
-            <button class="favorite-button" type="button" data-favorite={product.slug} aria-label={"Save " + product.name} aria-pressed="false">
+            <button class="favorite-button" type="button" data-favorite={product.slug} data-favorite-label={product.name} aria-label={"Save " + product.name} aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
             </button>
             <h3>{product.name}</h3>
