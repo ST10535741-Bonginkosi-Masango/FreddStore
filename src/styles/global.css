@@ -130,7 +130,7 @@ p { line-height: 1.75; }
 .site-nav { position: relative; display: flex; align-items: center; gap: 30px; }
 .site-nav a { position: relative; z-index: 1; padding: 9px 12px; border-radius: 999px; transition: color .2s ease; }
 .site-nav a:hover, .site-nav a:focus-visible { color: var(--ink); }
-.nav-glider { position: absolute; z-index: 0; left: 0; bottom: 1px; width: 0; height: 2px; border-radius: 999px; background: #86ad5f; opacity: 0; transform: translateX(0); transition: width .28s cubic-bezier(.2,.8,.2,1), transform .28s cubic-bezier(.2,.8,.2,1), opacity .18s ease; pointer-events: none; }
+.nav-glider { position: absolute; z-index: 0; left: 0; bottom: 0; width: 0; height: 34px; border-radius: 999px; background: rgba(185,239,120,.42); opacity: 0; transform: translateX(0); transition: width .28s cubic-bezier(.2,.8,.2,1), transform .28s cubic-bezier(.2,.8,.2,1), opacity .18s ease; pointer-events: none; }
 .menu-toggle, .search-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
 .menu-toggle { display: none; padding: 10px 13px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
 .menu-toggle-lines { display: grid; gap: 4px; width: 15px; }
