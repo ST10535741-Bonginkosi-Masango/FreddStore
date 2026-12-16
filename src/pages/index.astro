@@ -2,45 +2,42 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { products } from "../lib/marketplace.js";
 ---
-<BaseLayout>
+<BaseLayout title="FreddStore — Digital tools for people building something" description="Explore practical productivity, AI workflow and digital-business toolkits from FreddStore. Preview the first collection before release.">
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Digital tools · AI resources · Practical systems</span>
-        <h1>Make good work <span>happen.</span></h1>
-        <p class="hero-copy">FreddStore brings together practical digital products that help you work, study, create and build with more clarity.</p>
+        <span class="eyebrow">Practical digital products · First collection</span>
+        <h1>Digital tools for people <span>building something.</span></h1>
+        <p class="hero-copy">Templates, workflows and guides that help you organise work, use AI with more care and turn an idea into a practical launch plan.</p>
         <div class="hero-actions">
-          <a class="button magnetic" href="/shop/">Explore the products <span aria-hidden="true">↗</span></a>
-          <a class="button-secondary magnetic" href="/about/">Why FreddStore</a>
+          <a class="button magnetic" href="/shop/">Explore the collection <span aria-hidden="true">↗</span></a>
+          <a class="button-secondary magnetic" href="/about/">Our approach</a>
         </div>
+        <p class="prelaunch-note"><span class="status-dot" aria-hidden="true"></span> Preview stage — products are not available to purchase yet.</p>
       </div>
-      <div class="hero-panel" aria-label="FreddStore product categories">
-        <div class="panel-top"><span>The FreddStore toolkit</span><span>01 — 03</span></div>
-        <div class="panel-graphic">
-          <div class="panel-row"><strong>FreddFlow</strong><span>Organise the work ↗</span></div>
-          <div class="panel-row"><strong>FreddAI</strong><span>Work smarter with AI ↗</span></div>
-          <div class="panel-row"><strong>FreddLaunch</strong><span>Build and launch ↗</span></div>
-        </div>
-        <div class="panel-foot">Useful systems. Clear instructions. Built for real work.</div>
-      </div>
+      <figure class="hero-preview">
+        <img src="/previews/freddflow-v1-preview.svg" alt="Illustrative FreddFlow planning workbook preview." width="1200" height="800" fetchpriority="high" />
+        <figcaption><span>01 / FreddFlow</span><span>Illustrative product preview</span></figcaption>
+      </figure>
     </div>
   </section>
-  <section class="section">
+  <section class="section collection-section">
     <div class="container">
       <div class="section-heading">
-        <div><span class="eyebrow">The first collection</span><h2>Tools with a job to do.</h2></div>
-        <a class="header-link magnetic" href="/shop/">View all products ↗</a>
+        <div><span class="eyebrow">The first collection</span><h2>Three tools. Three clear jobs.</h2><p class="section-copy">See what each toolkit is designed to help you do, and preview the kind of files it will include.</p></div>
+        <a class="header-link magnetic" href="/shop/">Browse the collection ↗</a>
       </div>
       <div class="product-grid">
         {products.map((product) => (
           <article class="product-card" data-tilt data-product-card data-search-text={product.name + " " + product.summary}>
+            <a class="product-preview-link" href={`/product/${product.slug}/`} aria-label={`View ${product.name} preview`}>
+              <img class="product-preview-image" src={product.preview} alt={product.previewAlt} loading="lazy" width="1200" height="800" />
+            </a>
             <div class="product-number"><span>{product.category}</span><span>{product.number}</span></div>
-            <button class="favorite-button" type="button" data-favorite={product.slug} data-favorite-label={product.name} aria-label={"Save " + product.name} aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
-            </button>
             <h3>{product.name}</h3>
             <p>{product.summary}</p>
-            <a class="card-link" href={`/product/${product.slug}/`}>Explore product ↗</a>
+            <span class="status-pill status-preview">Preview · Not for sale yet</span>
+            <a class="card-link" href={`/product/${product.slug}/`}>See what's included ↗</a>
           </article>
         ))}
       </div>
@@ -48,8 +45,8 @@ import { products } from "../lib/marketplace.js";
   </section>
   <section class="statement">
     <div class="container statement-inner">
-      <div><span class="eyebrow">Built for momentum</span><h2>Less guesswork. More progress.</h2></div>
-      <a class="button magnetic" href="/shop/">Find your next tool ↗</a>
+      <div><span class="eyebrow">Built for momentum</span><h2>Useful before impressive.</h2><p>Every product should solve a specific problem, explain its limits and show you how to get started.</p></div>
+      <a class="button magnetic" href="/about/">How we build ↗</a>
     </div>
   </section>
 </BaseLayout>

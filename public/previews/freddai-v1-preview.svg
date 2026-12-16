@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title description">
+  <title id="title">FreddAI illustrative workflow preview</title>
+  <desc id="description">Workflow FA-01 converts fictional rough notes into actions and open questions, with verification checks. Not an AI-provider screenshot.</desc>
+  <rect width="1200" height="800" fill="#f3f1ec"/>
+  <rect x="60" y="52" width="1080" height="696" rx="28" fill="#fff" stroke="#dedbd3" stroke-width="2"/>
+  <rect x="60" y="52" width="1080" height="60" rx="28" fill="#302b45"/>
+  <circle cx="94" cy="82" r="8" fill="#d8b7ff"/>
+  <text x="118" y="89" fill="#fff" font-family="Arial,sans-serif" font-size="21" font-weight="700">FreddAI · Practical Workflow Library</text>
+  <text x="1000" y="87" fill="#e5dff0" font-family="Arial,sans-serif" font-size="14">ILLUSTRATIVE PREVIEW</text>
+  <text x="100" y="160" fill="#302b45" font-family="Arial,sans-serif" font-size="27" font-weight="700">FA-01 · Turn rough notes into an action plan</text>
+  <text x="100" y="191" fill="#6e6979" font-family="Arial,sans-serif" font-size="15">Productivity · Use sanitized notes · Verify before acting</text>
+  <rect x="100" y="224" width="1000" height="176" rx="15" fill="#f7f5fb" stroke="#e4dff0"/>
+  <text x="128" y="261" fill="#51496b" font-family="Arial,sans-serif" font-size="14" font-weight="700">FICTIONAL INPUT</text>
+  <text x="128" y="300" fill="#302b45" font-family="Arial,sans-serif" font-size="18">“Draft workshop outline. Ask Sam for room size.</text>
+  <text x="128" y="331" fill="#302b45" font-family="Arial,sans-serif" font-size="18">Slides due Friday. Need decide whether recording is needed.”</text>
+  <rect x="100" y="425" width="1000" height="184" rx="15" fill="#f6f7f4" stroke="#dfe4dc"/>
+  <text x="128" y="463" fill="#355b45" font-family="Arial,sans-serif" font-size="14" font-weight="700">STRUCTURED RESULT</text>
+  <circle cx="137" cy="501" r="5" fill="#728d63"/><text x="157" y="507" fill="#343d37" font-family="Arial,sans-serif" font-size="16">Draft workshop outline — owner and due date not specified.</text>
+  <circle cx="137" cy="541" r="5" fill="#728d63"/><text x="157" y="547" fill="#343d37" font-family="Arial,sans-serif" font-size="16">Slides — due Friday; owner not specified.</text>
+  <circle cx="137" cy="581" r="5" fill="#d59d39"/><text x="157" y="587" fill="#343d37" font-family="Arial,sans-serif" font-size="16">Open question: decide whether recording is needed.</text>
+  <rect x="100" y="634" width="1000" height="54" rx="12" fill="#fff7e8" stroke="#ecdcb9"/>
+  <text x="126" y="668" fill="#73581f" font-family="Arial,sans-serif" font-size="15" font-weight="700">CHECK: every action is in the notes; no owner or deadline was invented.</text>
+  <text x="100" y="716" fill="#7b817d" font-family="Arial,sans-serif" font-size="13">Illustrative mockup — not a screenshot or claim of provider testing.</text>
+</svg>

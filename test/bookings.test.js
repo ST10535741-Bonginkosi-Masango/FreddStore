@@ -15,12 +15,19 @@ function setup(){
  const db=new DatabaseSync(":memory:");
  db.exec(readFileSync(new URL("../migrations/0006_create_booking_requests.sql",import.meta.url),"utf8"));
  env.BOOKING_ADMIN_TOKEN="admin-secret-value-that-is-at-least-32-chars";
+ env.BOOKING_REQUESTS_ENABLED="true";
  env.freddstore_orders={prepare(sql){const stmt=db.prepare(sql);return{bind(...args){return{first:()=>stmt.get(...args),all:()=>({results:stmt.all(...args)}),run:()=>({meta:stmt.run(...args)})};}};}};
  return db;
 }
 const valid={product:"freddflow",quantity:2,name:"Test Customer",email:"CUSTOMER@example.test",phone:"+27 82 123 4567",message:"Please send details.",consent:true};
 const defaultKey="11111111-1111-4111-8111-111111111111";
 function post(body,headers={}){return createBooking({request:new Request(origin,{method:"POST",headers:{origin,"Content-Type":"application/json","Idempotency-Key":defaultKey,...headers},body:JSON.stringify(body)})});}
+test("booking endpoint stays closed unless the owner explicitly enables requests",async()=>{
+ env.BOOKING_REQUESTS_ENABLED="false";
+ const response=await post(valid);
+ assert.equal(response.status,503);
+ assert.match((await response.json()).error,/not accepting order requests yet/i);
+});
 test("valid request stores server-owned product data and issues a private guest credential",async()=>{
  const db=setup(),response=await post(valid);assert.equal(response.status,201);
  const {reference}=await response.json();assert.match(reference,/^[0-9A-F-]{36}$/);

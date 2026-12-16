@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title description">
+  <title id="title">FreddLaunch illustrative workbook preview</title>
+  <desc id="description">A fictional pricing worksheet showing editable sales, refunds, costs and separately reconciled taxes, plus a source-date checklist.</desc>
+  <rect width="1200" height="800" fill="#f3f1ec"/>
+  <rect x="60" y="52" width="1080" height="696" rx="28" fill="#fff" stroke="#dedbd3" stroke-width="2"/>
+  <rect x="60" y="52" width="1080" height="60" rx="28" fill="#173c36"/>
+  <circle cx="94" cy="82" r="8" fill="#efb44b"/>
+  <text x="118" y="89" fill="#fff" font-family="Arial,sans-serif" font-size="21" font-weight="700">FreddLaunch · Digital Product Launch System</text>
+  <text x="1000" y="87" fill="#d9e8df" font-family="Arial,sans-serif" font-size="14">ILLUSTRATIVE PREVIEW</text>
+  <text x="100" y="159" fill="#173c36" font-family="Arial,sans-serif" font-size="27" font-weight="700">Pricing assumptions — example only</text>
+  <text x="100" y="190" fill="#64716d" font-family="Arial,sans-serif" font-size="15">Fictional starter planner · USD inputs · fees are editable, not current rates</text>
+  <rect x="100" y="220" width="1000" height="58" rx="8" fill="#edf1ec"/>
+  <g fill="#4e5e56" font-family="Arial,sans-serif" font-size="13" font-weight="700">
+    <text x="120" y="255">UNIT PRICE</text><text x="255" y="255">UNITS</text><text x="360" y="255">DISCOUNT</text><text x="490" y="255">REFUNDS</text><text x="615" y="255">NET SALES</text><text x="752" y="255">FEES + COST</text><text x="900" y="255">CONTRIBUTION</text>
+  </g>
+  <rect x="100" y="278" width="1000" height="72" fill="#fff"/>
+  <g fill="#293d34" font-family="Arial,sans-serif" font-size="17">
+    <text x="130" y="322">$20</text><text x="275" y="322">10</text><text x="385" y="322">$10</text><text x="510" y="322">$20</text><text x="630" y="322">$190</text><text x="778" y="322">$37</text><text x="929" y="322">$133</text>
+  </g>
+  <line x1="100" y1="351" x2="1100" y2="351" stroke="#e6e3dc"/>
+  <rect x="100" y="380" width="468" height="188" rx="14" fill="#f7f5ef" stroke="#e4e0d6"/>
+  <text x="126" y="418" fill="#173c36" font-family="Arial,sans-serif" font-size="18" font-weight="700">Contribution check</text>
+  <text x="126" y="457" fill="#4c5751" font-family="Arial,sans-serif" font-size="15">Net sales before tax     $190</text>
+  <text x="126" y="490" fill="#4c5751" font-family="Arial,sans-serif" font-size="15">Refunds + fees + cost    −$57</text>
+  <text x="126" y="535" fill="#173c36" font-family="Arial,sans-serif" font-size="19" font-weight="700">Contribution              $133</text>
+  <rect x="594" y="380" width="506" height="188" rx="14" fill="#fff7e8" stroke="#ecdcb9"/>
+  <text x="620" y="418" fill="#73581f" font-family="Arial,sans-serif" font-size="18" font-weight="700">Tax reconciliation is separate</text>
+  <text x="620" y="460" fill="#5a513d" font-family="Arial,sans-serif" font-size="15">Collected (example)       $4</text>
+  <text x="620" y="493" fill="#5a513d" font-family="Arial,sans-serif" font-size="15">Remitted (example)        $0</text>
+  <text x="620" y="535" fill="#73581f" font-family="Arial,sans-serif" font-size="16" font-weight="700">Balance to reconcile      $4</text>
+  <rect x="100" y="595" width="1000" height="70" rx="12" fill="#edf1ec"/>
+  <text x="126" y="624" fill="#355b45" font-family="Arial,sans-serif" font-size="14" font-weight="700">RESEARCH CHECK</text>
+  <text x="126" y="650" fill="#4c5751" font-family="Arial,sans-serif" font-size="14">Record source URL + observation date · distinguish facts from assumptions · test formulas by hand</text>
+  <text x="100" y="716" fill="#7b817d" font-family="Arial,sans-serif" font-size="13">Illustrative mockup — figures are fictional, not tax or financial advice.</text>
+</svg>
