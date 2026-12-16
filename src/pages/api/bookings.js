@@ -56,6 +56,9 @@ async function issueAccess(database, row, tokenHash, token) {
 }
 
 export async function POST({ request }) {
+  if (env.BOOKING_REQUESTS_ENABLED !== "true") {
+    return json({ error: "FreddStore is not accepting order requests yet. Please check back when the store officially launches." }, 503);
+  }
   try {
     const origin = request.headers.get("origin");
     if (!origin || origin !== new URL(request.url).origin) return json({ error: "Request could not be verified. Refresh the page and try again." }, 403);
