@@ -192,3 +192,10 @@ p { line-height: 1.75; }
   .nav-glider, .favorite-button, .favorite-button svg, .site-nav[data-open="true"], .header-search, .skeleton-line, .handoff-spinner { animation: none !important; transition: none !important; }
   .magnetic, .product-card[data-tilt] { transform: none !important; }
 }
+
+@media (max-width: 800px) {
+  .site-header .site-nav { display: none; }
+  .site-header .site-nav[data-open="true"] { display: flex; }
+}
+.hold-confirm::before { z-index: 0; }
+.hold-confirm > span { position: relative; z-index: 1; }
