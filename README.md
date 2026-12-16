@@ -1,12 +1,26 @@
-# FreddStore
+# Owami Investments — Website Proposal
 
-FreddStore is an Astro storefront running on Cloudflare Workers. The current
-checkout supports guest orders, Cloudflare D1 order storage, a browser cart,
-and PayFast hosted payments with server-side ITN verification.
+A corporate website proposal for Owami Investments, a civil engineering, construction and maintenance contractor operating in Eswatini.
 
-The current catalogue and storefront still contain STUDIO photography-print
-content. Product types, branding, and the next storefront design are pending
-owner decisions.
+The proposal is being developed from an existing Astro codebase. It is not yet an approved or commissioned client website. Company claims, credentials, project details, photographs, contact information and client permissions must be verified with Owami before publication.
+
+## Proposed positioning
+
+**Civil Engineering · Construction · Infrastructure Maintenance**
+
+The proposed website will present Owami as a professional contractor supporting the construction, repair and maintenance of infrastructure, including roads, bridges, residential buildings and industrial facilities.
+
+Owami has indicated that it works directly for Royal Eswatini Sugar Corporation (RES Corporation), primarily around Mhlume and Simunye, sometimes undertakes subcontracting work, and has a maintenance agreement that is due to end during 2026. The exact dates, scope, permissions and public-reference rights must be confirmed before these details appear on the public website.
+
+## Proposed website structure
+
+- Home — concise company introduction and primary enquiry action.
+- About — company background, approach, people and values.
+- Services — civil engineering, construction, repairs and maintenance.
+- Projects — verified project case studies and approved photographs.
+- Clients & Experience — approved client references only.
+- Health & Safety — verified policies, practices and certifications.
+- Contact — contact details and an enquiry form.
 
 ## Development
 
@@ -21,15 +35,11 @@ npm run build
 
 Astro serves the local development site at `http://localhost:4321`.
 
-## Cloudflare and payments
+## Proposal safeguards
 
-The Wrangler configurations have not yet been provisioned for FreddStore.
-They still reference STUDIO's Worker, D1 database, KV namespace, and site URL;
-the production configuration selects live PayFast mode. Do not deploy either
-configuration until those bindings and URLs have been replaced with dedicated
-FreddStore resources and the production payment credentials have been
-confirmed.
-
-Configure PayFast credentials as Worker secrets, never in this repository.
-Apply the D1 migrations to the intended FreddStore database before enabling
-order or payment routes.
+- Do not invent registration details, contractor grades, certifications, staff qualifications, project values, testimonials or years of experience.
+- Do not publish RES Corporation's name, logo, site imagery, contract details or implied endorsement without permission.
+- Use clearly marked placeholder content and imagery until approved company materials are supplied.
+- This proposal is a corporate information and enquiry website, not an online store.
+- Remove e-commerce, cart, checkout, order storage and PayFast functionality after confirming no reusable component or configuration dependency remains.
+- Do not deploy to production or configure a public domain until the proposal is approved and hosting, ownership, privacy and content responsibilities are agreed.
