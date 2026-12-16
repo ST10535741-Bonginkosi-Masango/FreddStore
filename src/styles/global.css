@@ -199,3 +199,6 @@ p { line-height: 1.75; }
 }
 .hold-confirm::before { z-index: 0; }
 .hold-confirm > span { position: relative; z-index: 1; }
+
+.hold-confirm::before { transition: width .12s ease; }
+.hold-confirm.is-holding::before { transition: width .7s linear; }
