@@ -27,12 +27,26 @@ const {
   <body>
     <header class="site-header">
       <a class="brand" href="/" aria-label="FreddStore home"><span class="brand-mark">F</span><span>FreddStore</span></a>
-      <nav aria-label="Main navigation">
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-navigation">
+        <span class="menu-toggle-lines" aria-hidden="true"><i></i><i></i></span><span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" data-site-nav aria-label="Main navigation">
+        <span class="nav-glider" data-nav-glider aria-hidden="true"></span>
         <a href="/shop/">Products</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
       </nav>
-      <a class="header-link" href="/shop/">Explore products <span aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <button class="search-toggle" type="button" data-search-toggle aria-expanded="false" aria-controls="header-search" aria-label="Open search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 4.2 4.2"></path></svg>
+        </button>
+        <a class="header-link magnetic" href="/shop/">Explore products <span aria-hidden="true">↗</span></a>
+      </div>
+      <form id="header-search" class="header-search" data-header-search action="/shop/" role="search" hidden>
+        <label class="visually-hidden" for="header-search-input">Search products</label>
+        <input id="header-search-input" name="q" type="search" placeholder="Search products…" autocomplete="off" />
+        <button type="submit" aria-label="Submit search">↗</button>
+      </form>
     </header>
     <main><slot /></main>
     <footer class="site-footer">
@@ -41,5 +55,6 @@ const {
       <a href="/privacy/">Privacy</a>
       <span>© {new Date().getFullYear()} FreddStore</span>
     </footer>
+    <script is:inline src="/micro-interactions.js" defer></script>
   </body>
 </html>
