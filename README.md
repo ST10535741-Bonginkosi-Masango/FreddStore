@@ -1,12 +1,20 @@
 # FreddStore
 
-FreddStore is an Astro storefront running on Cloudflare Workers. The current
-checkout supports guest orders, Cloudflare D1 order storage, a browser cart,
-and PayFast hosted payments with server-side ITN verification.
+FreddStore is an international digital-products brand built around practical tools and AI-powered resources that help people work, study, create and run businesses more effectively.
 
-The current catalogue and storefront still contain STUDIO photography-print
-content. Product types, branding, and the next storefront design are pending
-owner decisions.
+## First product collection
+
+- **FreddFlow** — a productivity and workflow system.
+- **FreddAI** — an AI workflow toolkit.
+- **FreddLaunch** — a business launch toolkit.
+
+## Order requests
+
+The storefront accepts order requests for the three products. Customers submit their name, email, phone number, product and quantity. FreddStore stores each request in Cloudflare D1 and displays a private reference page in the same browser.
+
+An order request is **not** a completed purchase, accepted order, price quote or payment. No payment is collected by the website. FreddStore must contact the customer to confirm availability, final product contents and pricing before accepting an order. The confirmation page is protected by a random guest credential in a Secure, HttpOnly cookie; the reference alone does not expose customer details.
+
+This version does not send automatic email notifications. The operator reviews requests at `/admin/bookings/`; configure a strong secret of at least 32 characters before launch. Set it with `npx wrangler secret put BOOKING_ADMIN_TOKEN --config wrangler.production.jsonc`. The dashboard is unavailable until that Worker secret is configured.
 
 ## Development
 
@@ -21,15 +29,13 @@ npm run build
 
 Astro serves the local development site at `http://localhost:4321`.
 
-## Cloudflare and payments
+## Cloudflare
 
-The Wrangler configurations have not yet been provisioned for FreddStore.
-They still reference STUDIO's Worker, D1 database, KV namespace, and site URL;
-the production configuration selects live PayFast mode. Do not deploy either
-configuration until those bindings and URLs have been replaced with dedicated
-FreddStore resources and the production payment credentials have been
-confirmed.
+Keep Cloudflare resource IDs and secrets out of source control. Apply the booking migration to the dedicated FreddStore D1 database before deploying:
 
-Configure PayFast credentials as Worker secrets, never in this repository.
-Apply the D1 migrations to the intended FreddStore database before enabling
-order or payment routes.
+```sh
+npx wrangler d1 migrations apply freddstore-orders --remote --config wrangler.production.jsonc
+npm run deploy:production
+```
+
+The production Wrangler config must contain the actual FreddStore D1 and KV resource IDs. Never replace them with placeholder IDs. The deployment preflight must pass before deployment.

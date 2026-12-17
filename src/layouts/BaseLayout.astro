@@ -1,4 +1,3 @@
-
 ---
 import "../styles/global.css";
 
@@ -8,51 +7,54 @@ interface Props {
 }
 
 const {
-  title = "STUDIO. | Art & Photography",
-  description = "Discover fine art photography and carefully curated photographic prints."
+  title = "FreddStore — Practical digital tools",
+  description = "Digital tools and AI-powered resources to help you work, study, create and build.",
 } = Astro.props;
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-
+    <meta name="theme-color" content="#f7f7f2" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <script is:inline src="/cart-store.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
-
   <body>
     <header class="site-header">
-      <a class="logo" href="/">STUDIO.</a>
-
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/gallery/">Gallery</a>
-        <a href="/shop/">Shop</a>
+      <a class="brand" href="/" aria-label="FreddStore home"><span class="brand-mark">F</span><span>FreddStore</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-navigation">
+        <span class="menu-toggle-lines" aria-hidden="true"><i></i><i></i></span><span class="menu-toggle-label">Menu</span>
+      </button>
+      <nav id="site-navigation" class="site-nav" data-site-nav aria-label="Main navigation">
+        <span class="nav-glider" data-nav-glider aria-hidden="true"></span>
+        <a href="/shop/">Products</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
-        <a href="/cart/">Cart</a>
       </nav>
+      <div class="header-actions">
+        <button class="search-toggle" type="button" data-search-toggle aria-expanded="false" aria-controls="header-search" aria-label="Open search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 4.2 4.2"></path></svg>
+        </button>
+        <a class="header-link magnetic" href="/shop/">Explore products <span aria-hidden="true">↗</span></a>
+      </div>
+      <form id="header-search" class="header-search" data-header-search action="/shop/" role="search" hidden>
+        <label class="visually-hidden" for="header-search-input">Search products</label>
+        <input id="header-search-input" name="q" type="search" placeholder="Search products…" autocomplete="off" />
+        <button type="submit" aria-label="Submit search">↗</button>
+      </form>
     </header>
-
-    <main>
-      <slot />
-    </main>
-
+    <main><slot /></main>
     <footer class="site-footer">
-      <span>© 2026 STUDIO. All rights reserved.</span>
-      <span>Art, photography & thoughtful spaces.</span>
+      <a class="brand" href="/"><span class="brand-mark">F</span><span>FreddStore</span></a>
+      <p>Useful tools for the work you're building.</p>
+      <a href="/privacy/">Privacy</a>
+      <span>© {new Date().getFullYear()} FreddStore</span>
     </footer>
+    <script is:inline src="/micro-interactions.js" defer></script>
   </body>
 </html>
