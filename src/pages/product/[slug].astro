@@ -13,11 +13,7 @@ const {product}=Astro.props;
    <p>{product.description}</p>
    <span class="status-pill status-preview">Preview · Not available to purchase</span>
   </header>
-  <figure class="product-detail-preview">
-   <img src={product.preview} alt={product.previewAlt} width="1200" height="800" />
-   <figcaption>Illustrative mockup for product direction. It is not a live application or a customer download.</figcaption>
-  </figure>
-  <section class="product-detail">
+  <section class="product-detail" aria-label={`${product.name} details`}>
    <aside class="product-detail-aside">
     <span class="eyebrow">Who it's for</span><h2>{product.audience}</h2>
     <p>{product.summary}</p>

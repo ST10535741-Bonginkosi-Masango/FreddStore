@@ -20,3 +20,15 @@ test("product preview SVGs are accessible, self-contained illustrative mockups",
     assert.doesNotMatch(svg, /<script\b|<image\b|\bhref=["']https?:/i);
   }
 });
+
+test("product listings and detail pages do not render product mockup images", () => {
+  const pages = [
+    "../src/pages/index.astro",
+    "../src/pages/shop.astro",
+    "../src/pages/product/[slug].astro",
+  ];
+  for (const page of pages) {
+    const source = readFileSync(new URL(page, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /<img\b|product-preview-link|product-detail-preview/);
+  }
+});
