@@ -15,24 +15,27 @@ import { products } from "../lib/marketplace.js";
         </div>
         <p class="prelaunch-note"><span class="status-dot" aria-hidden="true"></span> Preview stage — products are not available to purchase yet.</p>
       </div>
-      <figure class="hero-preview">
-        <img src="/previews/freddflow-v1-preview.svg" alt="Illustrative FreddFlow planning workbook preview." width="1200" height="800" fetchpriority="high" />
-        <figcaption><span>01 / FreddFlow</span><span>Illustrative product preview</span></figcaption>
-      </figure>
+      <aside class="hero-proof-panel" aria-label="What you will find at FreddStore">
+        <span class="eyebrow">The first collection</span>
+        <strong>Three practical toolkits.</strong>
+        <ul>
+          <li><span>01</span> Organise your work</li>
+          <li><span>02</span> Put AI workflows to work</li>
+          <li><span>03</span> Plan a digital launch</li>
+        </ul>
+        <small>Clear contents. Useful files. No unnecessary noise.</small>
+      </aside>
     </div>
   </section>
   <section class="section collection-section">
     <div class="container">
       <div class="section-heading">
-        <div><span class="eyebrow">The first collection</span><h2>Three tools. Three clear jobs.</h2><p class="section-copy">See what each toolkit is designed to help you do, and preview the kind of files it will include.</p></div>
+        <div><span class="eyebrow">The first collection</span><h2>Three tools. Three clear jobs.</h2><p class="section-copy">See what each toolkit is designed to help you do, and the files it is planned to include.</p></div>
         <a class="header-link magnetic" href="/shop/">Browse the collection ↗</a>
       </div>
       <div class="product-grid">
         {products.map((product) => (
           <article class="product-card" data-tilt data-product-card data-search-text={product.name + " " + product.summary}>
-            <a class="product-preview-link" href={`/product/${product.slug}/`} aria-label={`View ${product.name} preview`}>
-              <img class="product-preview-image" src={product.preview} alt={product.previewAlt} loading="lazy" width="1200" height="800" />
-            </a>
             <div class="product-number"><span>{product.category}</span><span>{product.number}</span></div>
             <h3>{product.name}</h3>
             <p>{product.summary}</p>

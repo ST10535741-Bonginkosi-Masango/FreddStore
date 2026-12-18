@@ -7,18 +7,17 @@ import { products } from "../lib/marketplace.js";
   <header class="page-intro">
    <span class="eyebrow">The FreddStore collection</span>
    <h1>Find the tool for your next move.</h1>
-   <p>Explore practical toolkits for organising projects, applying AI workflows and preparing a digital-product launch. Each listing includes a preview and a clear description of its planned contents.</p>
+   <p>Explore practical toolkits for organising projects, applying AI workflows and preparing a digital-product launch. Each listing explains who it is for and what it will include.</p>
    <p class="prelaunch-note"><span class="status-dot" aria-hidden="true"></span> Preview stage — no checkout, payments or downloads are available yet.</p>
   </header>
   <label class="shop-search"><span aria-hidden="true">⌕</span><input type="search" data-product-search placeholder="Search the collection…" aria-label="Search products" /><span>Search</span></label>
   <p class="search-results-status" data-search-status role="status" aria-live="polite"></p>
   <section class="product-grid" aria-label="FreddStore product previews">
    {products.map(product=><article class="product-card" data-tilt data-product-card data-search-text={product.name + " " + product.summary + " " + product.description + " " + product.audience}>
-    <a class="product-preview-link" href={`/product/${product.slug}/`} aria-label={`View ${product.name} details`}><img class="product-preview-image" src={product.preview} alt={product.previewAlt} loading="lazy" width="1200" height="800" /></a>
     <div class="product-number"><span>{product.category}</span><span>{product.number}</span></div>
     <h2 class="product-card-title">{product.name}</h2><p>{product.summary}</p>
     <span class="status-pill status-preview">Preview · Not for sale yet</span>
-    <a class="card-link" href={`/product/${product.slug}/`}>View preview and contents ↗</a>
+    <a class="card-link" href={`/product/${product.slug}/`}>View contents ↗</a>
    </article>)}
   </section>
   <p class="empty-state" data-search-empty hidden style="margin:25px 0">No products match that search. Try a different word.</p>
